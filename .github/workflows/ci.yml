@@ -1,0 +1,94 @@
+name: Monorepo CI (Backend & Frontend Security + Build + Tests)
+
+on:
+  push:
+    branches:
+      - staging
+  pull_request:
+    branches:
+      - main
+      - staging
+
+jobs:
+  backend-ci:
+    name: Backend (Audit, Build & API Tests)
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+
+    env:
+      PORT: 5000
+      NODE_ENV: test
+      MONGO_URI: mongodb://127.0.0.1:27017/odrealtor_test
+      JWT_SECRET: ci_ephemeral_test_secret_not_for_production_usage_1234567890
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install Backend Dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Backend Vulnerability Audit (Zero Tolerance)
+        working-directory: backend
+        run: npm audit --audit-level=moderate
+
+      - name: Backend TypeScript Build
+        working-directory: backend
+        run: npm run build
+
+      - name: Backend API & Security Tests
+        working-directory: backend
+        run: npm test
+
+  frontend-ci:
+    name: Frontend (Audit, Build & Verification Tests)
+    runs-on: ubuntu-latest
+
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:5000
+      NEXT_PUBLIC_REALTOR_DOMAIN: http://localhost:3000
+      NEXT_PUBLIC_REALTORS_DOMAIN: http://localhost:3000
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Frontend Dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Frontend Vulnerability Audit (Zero Tolerance)
+        working-directory: web
+        run: npm audit --audit-level=moderate
+
+      - name: Frontend TypeScript Check
+        working-directory: web
+        run: npx tsc --noEmit
+
+      - name: Frontend Production Build
+        working-directory: web
+        run: npm run build
+
+      - name: Frontend Verification & Security Tests
+        working-directory: web
+        run: npm test

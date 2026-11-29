@@ -1,0 +1,30 @@
+{
+  "name": "od-realtor-monorepo",
+  "version": "2.0.0",
+  "description": "OD Realtor (Developer Inventory) & OD Realtors (Open Marketplace) — Odisha's Premier Real Estate Platform",
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix web run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:web": "npm --prefix web run build",
+    "build": "npm run build:backend && npm run build:web",
+    "start:backend": "npm --prefix backend run start",
+    "start:web": "npm --prefix web run start",
+    "start:db": "npm --prefix backend run start:db",
+    "test": "npm --prefix backend test && npm --prefix web test",
+    "seed": "npm --prefix backend run seed",
+    "create-admin": "npm --prefix backend run create-admin",
+    "install:all": "npm --prefix backend install && npm --prefix web install"
+  },
+  "keywords": [
+    "od-realtor",
+    "od-realtors",
+    "bhubaneswar",
+    "odisha-real-estate",
+    "nextjs",
+    "express"
+  ],
+  "author": "OD Realtor Group",
+  "license": "UNLICENSED"
+}
