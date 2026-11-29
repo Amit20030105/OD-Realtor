@@ -52,10 +52,10 @@ async function runTests() {
   const authGuard = read('src/app/admin/components/AdminAuthGuard.tsx');
   assert.equal(authGuard.includes('token.length > 20'), false, 'AdminAuthGuard must not allow offline token length bypass');
 
-  const nextConfig = read('next.config.ts');
-  assert.ok(nextConfig.includes('poweredByHeader: false'), 'next.config.ts must disable x-powered-by');
-  assert.ok(nextConfig.includes('X-Frame-Options'), 'next.config.ts must set X-Frame-Options');
-  assert.ok(nextConfig.includes('X-Content-Type-Options'), 'next.config.ts must set X-Content-Type-Options');
+  const nextConfig = read('next.config.mjs');
+  assert.ok(nextConfig.includes('poweredByHeader: false'), 'next.config.mjs must disable x-powered-by');
+  assert.ok(nextConfig.includes('X-Frame-Options'), 'next.config.mjs must set X-Frame-Options');
+  assert.ok(nextConfig.includes('X-Content-Type-Options'), 'next.config.mjs must set X-Content-Type-Options');
 
   const tabsDir = path.join(ROOT, 'src/app/admin/components/tabs');
   const tabFiles = fs.readdirSync(tabsDir).filter((f) => f.endsWith('.tsx'));
