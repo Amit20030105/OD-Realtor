@@ -1,17 +1,18 @@
 import env from '@/config/env';
 
 export const API_BASE_URL = env.apiUrl;
+const NORMALIZED_API_BASE = API_BASE_URL.replace(/\/+$/, '').replace(/\/api$/, '');
 
 /**
  * Helper to get full API URL for any path.
- * Automatically normalizes leading slashes.
+ * Automatically normalizes trailing /api and leading slashes.
  */
 export const getApiUrl = (endpoint: string): string => {
   const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
   if (cleanEndpoint.startsWith('/api')) {
-    return `${API_BASE_URL}${cleanEndpoint}`;
+    return `${NORMALIZED_API_BASE}${cleanEndpoint}`;
   }
-  return `${API_BASE_URL}/api${cleanEndpoint}`;
+  return `${NORMALIZED_API_BASE}/api${cleanEndpoint}`;
 };
 
 export function getAdminToken(): string | null {

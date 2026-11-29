@@ -128,6 +128,15 @@ app.use('/api/cultural-arts', culturalArtsRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/upload', uploadRoutes);
 
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    message: 'OD Realtor & OD Realtors Group API v2.0 is running',
+    health: '/api',
+    timestamp: new Date().toISOString()
+  });
+});
+
 app.get('/api', (_req, res) => {
   res.json({
     success: true,
