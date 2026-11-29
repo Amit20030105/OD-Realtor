@@ -1,4 +1,6 @@
 "use client";
+import { MediaUploadInput, MultiMediaUploadButton } from "@/components/ui/MediaUploadInput";
+import { appendMediaUrls } from "@/lib/cloudinaryUpload";
 
 import React, { useState, useEffect } from "react";
 import { adminFetch } from "@/lib/api";
@@ -311,22 +313,32 @@ export function GalleryTab({ onAddClick }: { onAddClick?: (open: boolean) => voi
             </div>
           </div>
 
-          <DarkInput
+          <MediaUploadInput
             label="Main / Primary Cover Photo URL"
             name="imageUrl"
             value={form.imageUrl}
             onChange={ch}
+            folder="od-realtor/gallery"
+            resourceType="image"
             required
             placeholder="https://images.unsplash.com/photo-..."
           />
 
-          <div className="p-4 bg-[#F8FAF9] rounded-xl border border-gray-200">
-            <div className="flex items-center justify-between mb-1.5">
+          <div className="p-4 bg-[#F8FAF9] rounded-xl border border-gray-200 space-y-2">
+            <div className="flex items-center justify-between">
               <label className="text-xs font-bold text-[#0D331A] uppercase tracking-wider block">
                 🖼️ Multi-Photo Slideshow Links (One URL per line)
               </label>
               <span className="text-[10px] text-gray-500 font-bold">Auto-Slides on Gallery page</span>
             </div>
+            <MultiMediaUploadButton
+              folder="od-realtor/gallery"
+              resourceType="image"
+              onUploaded={(urls) =>
+                setForm((f) => ({ ...f, imageUrlsInput: appendMediaUrls(f.imageUrlsInput, urls) }))
+              }
+              buttonLabel="Upload Slide Photos (Cloudinary)"
+            />
             <textarea
               name="imageUrlsInput"
               value={form.imageUrlsInput}

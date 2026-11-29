@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import http from 'node:http';
 import mongoose from 'mongoose';
 import app from '../index';
+import config from '../config/env';
+import { signCloudinaryParams } from '../controllers/upload';
 import {
   escapeRegex,
   isValidObjectId,
@@ -117,6 +120,7 @@ async function runTests() {
       { method: 'POST', path: '/api/team' },
       { method: 'POST', path: '/api/reels' },
       { method: 'POST', path: '/api/cultural-arts' },
+      { method: 'POST', path: '/api/upload/signature' },
     ];
 
     for (const ep of protectedEndpoints) {
@@ -153,6 +157,77 @@ async function runTests() {
     assert.equal(verifyRes.status, 200);
     assert.equal(verifyRes.body.success, true);
     console.log('[PASS] Admin login, brute-force handling & JWT verification passed');
+
+    // Cloudinary Upload Signature & Policy Tests
+    const expectedVec = crypto
+      .createHash('sha1')
+      .update('folder=od-realtor/properties&timestamp=1700000000my-secret')
+      .digest('hex');
+    assert.equal(
+      signCloudinaryParams({ timestamp: 1700000000, folder: 'od-realtor/properties' }, 'my-secret'),
+      expectedVec
+    );
+
+    const adminAuthHeaders = { Authorization: `Bearer ${loginRes.body.token}` };
+    const badFolderRes = await requestJson(baseUrl, '/api/upload/signature', {
+      method: 'POST',
+      headers: adminAuthHeaders,
+      body: { folder: '../invalid-folder', resourceType: 'image' }
+    });
+    assert.equal(badFolderRes.status, 400);
+
+    const badTypeRes = await requestJson(baseUrl, '/api/upload/signature', {
+      method: 'POST',
+      headers: adminAuthHeaders,
+      body: { folder: 'od-realtor/properties', resourceType: 'raw' }
+    });
+    assert.equal(badTypeRes.status, 400);
+
+    const badPublicTypeRes = await requestJson(baseUrl, '/api/upload/public-signature', {
+      method: 'POST',
+      body: { resourceType: 'raw' }
+    });
+    assert.equal(badPublicTypeRes.status, 400);
+
+    const origCloudinary = { ...config.cloudinary };
+    try {
+      config.cloudinary.cloudName = 'test-cloud-name';
+      config.cloudinary.apiKey = 'test-api-key';
+      config.cloudinary.apiSecret = 'test-api-secret';
+
+      const adminSigRes = await requestJson(baseUrl, '/api/upload/signature', {
+        method: 'POST',
+        headers: adminAuthHeaders,
+        body: { folder: 'od-realtor/reels', resourceType: 'video' }
+      });
+      assert.equal(adminSigRes.status, 200);
+      assert.equal(adminSigRes.body.success, true);
+      assert.equal(adminSigRes.body.cloudName, 'test-cloud-name');
+      assert.equal(adminSigRes.body.apiKey, 'test-api-key');
+      assert.equal(adminSigRes.body.folder, 'od-realtor/reels');
+      assert.equal(adminSigRes.body.resourceType, 'video');
+      assert.equal(adminSigRes.body.apiSecret, undefined, 'API secret must NEVER be returned to clients');
+      assert.equal(
+        adminSigRes.body.signature,
+        signCloudinaryParams(
+          { folder: 'od-realtor/reels', timestamp: adminSigRes.body.timestamp },
+          'test-api-secret'
+        )
+      );
+
+      const publicSigRes = await requestJson(baseUrl, '/api/upload/public-signature', {
+        method: 'POST',
+        body: { folder: 'od-realtor/properties', resourceType: 'image' }
+      });
+      assert.equal(publicSigRes.status, 200);
+      assert.equal(publicSigRes.body.folder, 'od-realtor/seller-requests', 'Public endpoint must force seller-requests folder');
+      assert.equal(publicSigRes.body.resourceType, 'image');
+    } finally {
+      config.cloudinary.cloudName = origCloudinary.cloudName;
+      config.cloudinary.apiKey = origCloudinary.apiKey;
+      config.cloudinary.apiSecret = origCloudinary.apiSecret;
+    }
+    console.log('[PASS] Cloudinary signature generation, allowlist & secret-isolation tests passed');
 
     // MongoDB Integration Tests (when MongoDB is connected)
     const mongoReady = await waitForMongo();

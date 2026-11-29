@@ -1,4 +1,5 @@
 "use client";
+import { MediaUploadInput } from "@/components/ui/MediaUploadInput";
 
 import { useState, useEffect } from "react";
 import { AdminModal, DarkInput, DarkTextarea, ModalActions } from "../AdminModal";
@@ -282,11 +283,13 @@ export function CulturalArtsTab() {
             placeholder="Describe free interior package, registry fee waiver, or special gold coin vouchers..."
           />
 
-          <DarkInput
+          <MediaUploadInput
             label="Banner Background Image URL"
             name="bannerImageUrl"
             value={form.bannerImageUrl}
             onChange={ch}
+            folder="od-realtor/cultural-arts"
+            resourceType="image"
             placeholder="https://images.unsplash.com/photo-..."
           />
 

@@ -111,6 +111,7 @@ import sellerRequestRoutes from './routes/sellerRequests';
 import buyerContactRoutes from './routes/buyerContacts';
 import culturalArtsRoutes from './routes/culturalArts';
 import authRoutes from './routes/auth';
+import uploadRoutes from './routes/upload';
 import { errorHandler } from './middleware/errorHandler';
 
 app.use('/api/properties', propertyRoutes);
@@ -125,6 +126,7 @@ app.use('/api/seller-requests', sellerRequestRoutes);
 app.use('/api/buyer-contacts', buyerContactRoutes);
 app.use('/api/cultural-arts', culturalArtsRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/upload', uploadRoutes);
 
 app.get('/api', (_req, res) => {
   res.json({
