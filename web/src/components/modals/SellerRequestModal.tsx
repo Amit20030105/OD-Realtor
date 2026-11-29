@@ -1,4 +1,6 @@
 "use client";
+import { MultiMediaUploadButton } from "@/components/ui/MediaUploadInput";
+import { appendMediaUrls } from "@/lib/cloudinaryUpload";
 
 import React, { useState } from 'react';
 import { Modal } from '../ui/Modal';
@@ -285,15 +287,24 @@ export function SellerRequestModal({ isOpen, onClose, brand = 'realtors' }: Sell
             rows={2}
           />
 
-          {/* Row 5: Photo / Video Links (Compact) */}
-          <Textarea
-            label="Photo / Video Links (One link per line)"
-            placeholder="Paste Google Drive, YouTube, or direct image links"
-            value={mediaUrlInput}
-            onChange={(e: any) => setMediaUrlInput(e.target.value)}
-            rows={1}
-            helper="Optional. You can also send high-res photos via WhatsApp after review."
-          />
+          {/* Row 5: Photo / Video Upload & Links */}
+          <div className="space-y-2">
+            <MultiMediaUploadButton
+              folder="od-realtor/seller-requests"
+              resourceType="auto"
+              isPublic
+              onUploaded={(urls) => setMediaUrlInput((prev) => appendMediaUrls(prev, urls))}
+              buttonLabel="Upload Property Photos / Video (Cloudinary)"
+            />
+            <Textarea
+              label="Photo / Video Links (One link per line)"
+              placeholder="Paste Google Drive, YouTube, or direct image links"
+              value={mediaUrlInput}
+              onChange={(e: any) => setMediaUrlInput(e.target.value)}
+              rows={2}
+              helper="Upload photos/video directly or paste external URL links."
+            />
+          </div>
 
           {error && (
             <div style={{

@@ -1,4 +1,5 @@
 "use client";
+import { MediaUploadInput } from "@/components/ui/MediaUploadInput";
 import { useState, useEffect } from "react";
 import { AdminModal, DarkInput, DarkTextarea, ModalActions } from "../AdminModal";
 import { Pagination } from "../Pagination";
@@ -140,7 +141,15 @@ export function BlogsTab() {
             <DarkInput label="Author Name" name="author" value={form.author} onChange={ch} required placeholder="Amit Kumar" />
             <DarkInput label="Tag / Category" name="tag" value={form.tag} onChange={ch} placeholder="Buying guide, Market Trends..." />
           </div>
-          <DarkInput label="Cover Image URL" name="imageUrl" value={form.imageUrl} onChange={ch} placeholder="https://..." />
+          <MediaUploadInput
+            label="Cover Image URL"
+            name="imageUrl"
+            value={form.imageUrl}
+            onChange={ch}
+            folder="od-realtor/blogs"
+            resourceType="image"
+            placeholder="https://..."
+          />
           <div>
             <label className="block text-xs font-bold text-gray-700 uppercase tracking-widest mb-1.5">Status</label>
             <div className="flex gap-3">

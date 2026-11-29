@@ -15,6 +15,18 @@ if (isProd && !process.env.JWT_SECRET) {
 // In development without .env, generate a random ephemeral per-process secret rather than hardcoding one.
 const jwtSecret = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
 
+function parseCloudinaryUrl(urlStr?: string): { cloudName: string; apiKey: string; apiSecret: string } {
+  const match = (urlStr || '').trim().match(/^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/);
+  if (!match) return { cloudName: '', apiKey: '', apiSecret: '' };
+  return {
+    apiKey: decodeURIComponent(match[1]).trim(),
+    apiSecret: decodeURIComponent(match[2]).trim(),
+    cloudName: decodeURIComponent(match[3]).trim()
+  };
+}
+
+const cloudinaryFromUrl = parseCloudinaryUrl(process.env.CLOUDINARY_URL);
+
 export const config = {
   port: parseInt(process.env.PORT || '5000', 10),
   nodeEnv,
@@ -62,6 +74,13 @@ export const config = {
     whatsapp: process.env.COMPANY_WHATSAPP || '919437000000',
     email: process.env.COMPANY_EMAIL || 'support@odrealtor.com',
     reraRegistration: process.env.RERA_REGISTRATION || 'RP/19/2024/00001 (ORERA Odisha)'
+  },
+
+  // Cloudinary Signed Uploads (supports individual vars or single CLOUDINARY_URL)
+  cloudinary: {
+    cloudName: (process.env.CLOUDINARY_CLOUD_NAME || cloudinaryFromUrl.cloudName).trim(),
+    apiKey: (process.env.CLOUDINARY_API_KEY || cloudinaryFromUrl.apiKey).trim(),
+    apiSecret: (process.env.CLOUDINARY_API_SECRET || cloudinaryFromUrl.apiSecret).trim()
   }
 };
 

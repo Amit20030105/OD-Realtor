@@ -1,4 +1,5 @@
 "use client";
+import { MediaUploadInput } from "@/components/ui/MediaUploadInput";
 import { useState, useEffect } from "react";
 import { AdminModal, DarkInput, ModalActions } from "../AdminModal";
 import { Pagination } from "../Pagination";
@@ -147,7 +148,15 @@ export function TeamTab() {
             <DarkInput label="Phone" name="phone" value={form.phone} onChange={ch} placeholder="+91 9437000000" />
           </div>
           <DarkInput label="Experience" name="experience" value={form.experience} onChange={ch} placeholder="12 years in Bhubaneswar Market" />
-          <DarkInput label="Profile Photo URL" name="imageUrl" value={form.imageUrl} onChange={ch} placeholder="https://..." />
+          <MediaUploadInput
+            label="Profile Photo URL"
+            name="imageUrl"
+            value={form.imageUrl}
+            onChange={ch}
+            folder="od-realtor/team"
+            resourceType="image"
+            placeholder="https://..."
+          />
           <ModalActions onClose={() => setIsModalOpen(false)} submitLabel="Save Member" />
         </form>
       </AdminModal>

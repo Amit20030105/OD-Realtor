@@ -1,4 +1,5 @@
 "use client";
+import { MediaUploadInput } from "@/components/ui/MediaUploadInput";
 import { useState, useEffect } from "react";
 import { AdminModal, DarkInput, ModalActions } from "../AdminModal";
 import { Pagination } from "../Pagination";
@@ -125,7 +126,16 @@ export function AdsTab() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <DarkInput label="Headline (shown on image)" name="title" value={form.title} onChange={ch} required placeholder="Premium Land & Properties" />
           <DarkInput label="Subtitle / Tagline" name="subtitle" value={form.subtitle} onChange={ch} placeholder="Discover prime agricultural land..." />
-          <DarkInput label="Banner Image URL" name="imageUrl" value={form.imageUrl} onChange={ch} required placeholder="https://..." />
+          <MediaUploadInput
+            label="Banner Image URL"
+            name="imageUrl"
+            value={form.imageUrl}
+            onChange={ch}
+            folder="od-realtor/ads"
+            resourceType="image"
+            required
+            placeholder="https://..."
+          />
           <DarkInput label="Target Link URL (optional)" name="linkUrl" value={form.linkUrl} onChange={ch} placeholder="https://odrealtor.com/properties" />
           <div className="flex items-center gap-3 p-3 bg-[#F8FAF9] rounded-xl border border-gray-200">
             <input

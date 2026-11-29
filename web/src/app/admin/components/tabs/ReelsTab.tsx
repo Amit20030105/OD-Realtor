@@ -1,4 +1,5 @@
 "use client";
+import { MediaUploadInput } from "@/components/ui/MediaUploadInput";
 import { useState, useEffect } from "react";
 import { AdminModal, DarkInput, ModalActions } from "../AdminModal";
 import { Pagination } from "../Pagination";
@@ -237,9 +238,27 @@ export function ReelsTab() {
         <form onSubmit={handleSubmit} className="space-y-4 max-h-[75vh] overflow-y-auto pr-2">
           <DarkInput label="Property Title" name="title" value={form.title} onChange={ch} required placeholder="e.g. Skyline 4BHK Duplex Villa" />
 
-          <div className="grid grid-cols-2 gap-3">
-            <DarkInput label="Video File / Embed URL" name="videoUrl" value={form.videoUrl} onChange={ch} required placeholder="Direct MP4 or Instagram/YouTube URL" />
-            <DarkInput label="Thumbnail Image URL" name="thumbnailUrl" value={form.thumbnailUrl} onChange={ch} placeholder="https://images.unsplash.com/..." />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <MediaUploadInput
+              label="Video File / Embed URL"
+              name="videoUrl"
+              value={form.videoUrl}
+              onChange={ch}
+              folder="od-realtor/reels"
+              resourceType="video"
+              required
+              placeholder="Direct MP4 or Instagram/YouTube URL"
+              helper="Paste a video URL link or upload MP4/MOV to Cloudinary"
+            />
+            <MediaUploadInput
+              label="Thumbnail Image URL"
+              name="thumbnailUrl"
+              value={form.thumbnailUrl}
+              onChange={ch}
+              folder="od-realtor/reels"
+              resourceType="image"
+              placeholder="https://images.unsplash.com/..."
+            />
           </div>
 
           <div className="grid grid-cols-3 gap-3">

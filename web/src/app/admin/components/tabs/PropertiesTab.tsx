@@ -1,4 +1,5 @@
 "use client";
+import { MediaUploadInput } from "@/components/ui/MediaUploadInput";
 
 import { useState, useEffect } from "react";
 import { AdminModal, DarkInput, DarkTextarea, DarkSelect, ModalActions } from "../AdminModal";
@@ -404,7 +405,15 @@ export function PropertiesTab() {
             <DarkInput label="Contact Phone" name="phone" value={form.phone} onChange={ch} placeholder="+91 9437000000" />
           </div>
 
-          <DarkInput label="Cover Image URL" name="imageUrl" value={form.imageUrl} onChange={ch} placeholder="https://..." />
+          <MediaUploadInput
+            label="Cover Image URL"
+            name="imageUrl"
+            value={form.imageUrl}
+            onChange={ch}
+            folder="od-realtor/properties"
+            resourceType="image"
+            placeholder="https://..."
+          />
           <DarkTextarea label="Description" name="description" value={form.description} onChange={ch} rows={3} placeholder="Brief summary of amenities, approvals and specs..." />
 
           <ModalActions
