@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -216,29 +216,16 @@ export default function PortalGatewayShowcase({
   onClose,
 }: PortalGatewayShowcaseProps) {
   const router = useRouter();
-  const scrollerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const moverRef = useRef<HTMLDivElement>(null);
+  const [currentIdx, setCurrentIdx] = useState(0);
 
   const slides = portalId === "realtor" ? REALTOR_SLIDES : REALTORS_SLIDES;
 
   useEffect(() => {
-    const scroller = scrollerRef.current;
     const section = sectionRef.current;
     const mover = moverRef.current;
-    if (!scroller || !section || !mover) return;
-
-    scroller.scrollTop = 0;
-
-    // Wheel event redirect: convert vertical wheel directly into smooth horizontal scroll
-    const onWheel = (e: WheelEvent) => {
-      // If user is scrolling vertically with mouse wheel, translate to scroller vertical scroll
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        scroller.scrollTop += e.deltaY;
-      }
-    };
-    section.addEventListener("wheel", onWheel, { passive: false });
+    if (!section || !mover) return;
 
     const ctx = gsap.context(() => {
       const cardFloats = gsap.utils.toArray<HTMLElement>(".ap-card-float", mover);
@@ -248,7 +235,7 @@ export default function PortalGatewayShowcase({
       // 1. Continuous gentle floating animation on each card
       cardFloats.forEach((el, idx) => {
         gsap.to(el, {
-          y: 15,
+          y: 12,
           duration: 2.2 + idx * 0.15,
           repeat: -1,
           yoyo: true,
@@ -260,9 +247,9 @@ export default function PortalGatewayShowcase({
       stars.forEach((star, idx) => {
         gsap.fromTo(
           star,
-          { scale: 0.8, opacity: 0.4 },
+          { scale: 0.8, opacity: 0.35 },
           {
-            scale: 1.2,
+            scale: 1.25,
             opacity: 1,
             duration: 1.4 + (idx % 3) * 0.4,
             repeat: -1,
@@ -273,29 +260,36 @@ export default function PortalGatewayShowcase({
         );
       });
 
-      // Set initial section theme
+      // Initial theme
       gsap.set(section, {
         backgroundColor: slides[0].bgColor,
         "--b": slides[0].accentColor,
       });
 
-      // 3. Pinned Horizontal Scroll + Choreography Timeline (scoped to showcase scroller)
+      // 3. Natural Document Pinned Horizontal Scroll
+      // Pins for exact distance so once cards finish, page vertically scrolls down to offers & footer naturally
       const totalTransitions = slides.length - 1;
-      const scrollDistance = (slides.length - 1) * window.innerWidth;
+      const scrollDistance = (slides.length - 1) * window.innerWidth * 0.85;
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          scroller: scroller,
           start: "top top",
           pin: true,
-          scrub: 0.5,
+          scrub: 0.6,
           invalidateOnRefresh: true,
           end: () => "+=" + scrollDistance,
+          onUpdate: (self) => {
+            const idx = Math.min(
+              slides.length - 1,
+              Math.floor(self.progress * slides.length)
+            );
+            setCurrentIdx(idx);
+          },
         },
       });
 
-      // Horizontal pan across the full timeline
+      // Horizontal mover translation
       tl.to(
         mover,
         {
@@ -306,13 +300,12 @@ export default function PortalGatewayShowcase({
         0
       );
 
-      // Per-slide background, --b accent, and card choreography
+      // Background color & card choreography
       for (let i = 0; i < totalTransitions; i++) {
         const nextSlide = slides[i + 1];
         const outCard = cardMotions[i];
         const inCard = cardMotions[i + 1];
 
-        // Smoothly transition section background & --b CSS variable
         tl.to(
           section,
           {
@@ -326,47 +319,35 @@ export default function PortalGatewayShowcase({
 
         if (outCard && inCard) {
           if (i === 0) {
-            // Slide 1 -> 2
-            tl.to(
-              outCard,
-              { yPercent: -100, xPercent: -50, rotation: -15, duration: 1, ease: "power1.inOut" },
-              i
-            );
-            tl.from(
-              inCard,
-              { yPercent: 100, xPercent: 50, rotation: 15, duration: 1, ease: "power1.inOut" },
-              i
-            );
+            tl.to(outCard, { yPercent: -100, xPercent: -50, rotation: -15, duration: 1, ease: "power1.inOut" }, i);
+            tl.from(inCard, { yPercent: 100, xPercent: 50, rotation: 15, duration: 1, ease: "power1.inOut" }, i);
           } else if (i === 1) {
-            // Slide 2 -> 3
-            tl.to(
-              outCard,
-              { yPercent: 100, xPercent: -50, rotation: 15, duration: 1, ease: "power1.inOut" },
-              i
-            );
-            tl.from(
-              inCard,
-              { yPercent: -100, xPercent: 50, rotation: -15, duration: 1, ease: "power1.inOut" },
-              i
-            );
+            tl.to(outCard, { yPercent: 100, xPercent: -50, rotation: 15, duration: 1, ease: "power1.inOut" }, i);
+            tl.from(inCard, { yPercent: -100, xPercent: 50, rotation: -15, duration: 1, ease: "power1.inOut" }, i);
           } else {
-            // Slide 3 -> 4 (and any additional slides)
-            tl.to(outCard, { scale: 0.5, duration: 1, ease: "power1.inOut" }, i);
-            tl.from(inCard, { scale: 1.5, duration: 1, ease: "power1.inOut" }, i);
+            tl.to(outCard, { scale: 0.6, duration: 1, ease: "power1.inOut" }, i);
+            tl.from(inCard, { scale: 1.4, duration: 1, ease: "power1.inOut" }, i);
           }
         }
       }
     }, sectionRef);
 
-    // Ensure ScrollTrigger measures accurately after mount/layout
-    const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 120);
+    const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 100);
 
     return () => {
-      section.removeEventListener("wheel", onWheel);
       clearTimeout(refreshTimer);
       ctx.revert();
     };
   }, [portalId, slides]);
+
+  const scrollToSlide = (index: number) => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const scrollDistance = (slides.length - 1) * window.innerWidth * 0.85;
+    const progress = index / (slides.length - 1);
+    const targetScroll = section.offsetTop + progress * scrollDistance;
+    window.scrollTo({ top: targetScroll, behavior: "smooth" });
+  };
 
   const isDarkBg = (hex: string) => {
     const c = hex.replace("#", "");
@@ -380,8 +361,8 @@ export default function PortalGatewayShowcase({
     <>
       <style>{`
         .collectible-card-shell {
-          width: min(540px, 92vw);
-          height: 530px;
+          width: min(440px, 88vw);
+          height: 424px;
           perspective: 1500px;
           position: relative;
         }
@@ -480,71 +461,64 @@ export default function PortalGatewayShowcase({
         }
       `}</style>
 
-      <div
-        ref={scrollerRef}
-        className="fixed top-20 left-0 right-0 bottom-0 z-30 overflow-y-auto overflow-x-hidden overscroll-contain"
+      <section
+        ref={sectionRef}
+        className="w-full h-screen overflow-hidden relative"
+        style={{ "--b": slides[0].accentColor } as React.CSSProperties}
       >
-        <section
-          ref={sectionRef}
-          className="w-full h-full overflow-hidden relative"
-          style={{ "--b": slides[0].accentColor } as React.CSSProperties}
-        >
-        {/* Top Floating Controls: Portal Brand + Back to Split */}
-        <div className="absolute top-5 left-5 right-5 z-40 flex items-center justify-between pointer-events-none">
-          <div className="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-md border border-black/10">
-            <img src={portalLogo} alt={portalName} className="w-7 h-7 object-contain" />
-            <span className="text-xs font-extrabold tracking-wide text-[#0D331A] uppercase">
-              {portalName} Gateway
-            </span>
-          </div>
-
+        {/* Navigation & Progress Bar (Floating at Bottom) */}
+        <div className="absolute bottom-6 left-0 right-0 z-40 flex items-center justify-between px-6 sm:px-12 pointer-events-none">
+          {/* Animated Prev Button */}
           <button
             type="button"
-            onClick={onClose}
-            aria-label="Back to portal split view"
-            className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-white text-[#0D331A] text-xs font-extrabold uppercase tracking-wider shadow-md border border-black/10 transition-transform hover:scale-105 cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back (Esc)</span>
-          </button>
-        </div>
-
-        {/* Scroll hint pill & Navigation controls */}
-        <div className="absolute bottom-5 left-0 right-0 z-40 flex items-center justify-between px-6 pointer-events-none">
-          <button
-            type="button"
-            onClick={() => {
-              if (scrollerRef.current) {
-                scrollerRef.current.scrollBy({ top: -window.innerWidth * 0.9, behavior: "smooth" });
-              }
-            }}
+            onClick={() => scrollToSlide(Math.max(0, currentIdx - 1))}
+            disabled={currentIdx === 0}
             aria-label="Previous card"
-            className="pointer-events-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-white text-xs font-black uppercase tracking-wider shadow-lg border border-black/10 transition-transform hover:scale-105 cursor-pointer"
-            style={{ color: "var(--b)" }}
+            className="group pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-white text-xs font-black uppercase tracking-wider shadow-2xl border-2 border-black/15 transition-all duration-300 hover:scale-105 active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            style={{ color: "#0F2918" }}
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Prev</span>
+            <div className="w-5 h-5 rounded-full bg-[#0D331A] text-white flex items-center justify-center transition-transform group-hover:-translate-x-0.5">
+              <ArrowLeft className="w-3 h-3" />
+            </div>
+            <span className="font-extrabold text-[#0D331A]">PREV</span>
           </button>
 
-          <div
-            className="text-[11px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full bg-black/20 text-white backdrop-blur-sm"
-          >
-            Scroll or Click Arrows • 01–04
+          {/* Center Interactive Pill & Dot Indicators */}
+          <div className="pointer-events-auto flex items-center gap-3 px-5 py-2 rounded-full bg-black/75 backdrop-blur-md shadow-2xl border border-white/20 text-white">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#EDD48E]">
+              {String(currentIdx + 1).padStart(2, "0")} / 04
+            </span>
+            <div className="flex items-center gap-1.5">
+              {slides.map((_, dotIdx) => (
+                <button
+                  key={dotIdx}
+                  type="button"
+                  onClick={() => scrollToSlide(dotIdx)}
+                  aria-label={`Go to slide ${dotIdx + 1}`}
+                  className="transition-all duration-300 rounded-full cursor-pointer"
+                  style={{
+                    width: dotIdx === currentIdx ? "20px" : "6px",
+                    height: "6px",
+                    backgroundColor: dotIdx === currentIdx ? "#EDD48E" : "rgba(255,255,255,0.35)",
+                  }}
+                />
+              ))}
+            </div>
           </div>
 
+          {/* Animated Next Button */}
           <button
             type="button"
-            onClick={() => {
-              if (scrollerRef.current) {
-                scrollerRef.current.scrollBy({ top: window.innerWidth * 0.9, behavior: "smooth" });
-              }
-            }}
+            onClick={() => scrollToSlide(Math.min(slides.length - 1, currentIdx + 1))}
+            disabled={currentIdx === slides.length - 1}
             aria-label="Next card"
-            className="pointer-events-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-white text-xs font-black uppercase tracking-wider shadow-lg border border-black/10 transition-transform hover:scale-105 cursor-pointer"
-            style={{ color: "var(--b)" }}
+            className="group pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-white text-xs font-black uppercase tracking-wider shadow-2xl border-2 border-black/15 transition-all duration-300 hover:scale-105 active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            style={{ color: "#0F2918" }}
           >
-            <span>Next</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span className="font-extrabold text-[#0D331A]">NEXT</span>
+            <div className="w-5 h-5 rounded-full bg-[#0D331A] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <ArrowRight className="w-3 h-3" />
+            </div>
           </button>
         </div>
 
@@ -617,22 +591,22 @@ export default function PortalGatewayShowcase({
                           {/* Header */}
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#EDD48E]">
+                              <div className="text-[9px] font-bold tracking-[0.16em] uppercase text-[#EDD48E]">
                                 {slide.stageLabel}
                               </div>
-                              <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-white leading-tight mt-0.5">
+                              <h2 className="text-base sm:text-lg font-black uppercase tracking-tight text-white leading-tight mt-0.5">
                                 {slide.title}
                               </h2>
                             </div>
-                            <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0">
-                              <Star className="w-3.5 h-3.5 fill-current" />
+                            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0">
+                              <Star className="w-3 h-3 fill-current" />
                               <span>{slide.badgeMetric}</span>
                             </div>
                           </div>
 
                           {/* Art / Visual Box */}
                           <div
-                            className="relative my-3 flex-1 rounded-xl overflow-hidden border border-white/25 flex flex-col items-center justify-center p-5"
+                            className="relative my-2 flex-1 rounded-xl overflow-hidden border border-white/25 flex flex-col items-center justify-center p-3"
                             style={{
                               background: slide.artBoxGradient,
                               transform: "translateZ(24px)",
@@ -640,7 +614,7 @@ export default function PortalGatewayShowcase({
                           >
                             {/* Subtle watermark pattern icon */}
                             <svg
-                              className="absolute right-3 bottom-3 w-28 h-28 opacity-15 pointer-events-none"
+                              className="absolute right-2 bottom-2 w-20 h-20 opacity-15 pointer-events-none"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke={darkArt ? "#FFFFFF" : "#0A2E18"}
@@ -652,7 +626,7 @@ export default function PortalGatewayShowcase({
                             </svg>
 
                             <div className="relative z-10 flex flex-col items-center text-center">
-                              <div className="w-20 h-20 rounded-2xl bg-white/90 shadow-lg p-2.5 flex items-center justify-center mb-3">
+                              <div className="w-14 h-14 rounded-xl bg-white/90 shadow-md p-1.5 flex items-center justify-center mb-1.5">
                                 <img
                                   src={portalLogo}
                                   alt={portalName}
@@ -660,13 +634,13 @@ export default function PortalGatewayShowcase({
                                 />
                               </div>
                               <div
-                                className="text-xs font-black uppercase tracking-[0.2em]"
+                                className="text-[11px] font-black uppercase tracking-[0.2em]"
                                 style={{ color: darkArt ? "#FFFFFF" : "#0A2E18" }}
                               >
                                 {portalName}
                               </div>
                               <div
-                                className="text-[11px] font-semibold mt-0.5 opacity-80"
+                                className="text-[10px] font-semibold mt-0.5 opacity-80"
                                 style={{ color: darkArt ? "#E2EFE6" : "#1B5E35" }}
                               >
                                 Odisha&apos;s Premier Real Estate Network
@@ -675,24 +649,24 @@ export default function PortalGatewayShowcase({
                           </div>
 
                           {/* Info Panel (2 clean rows + footer) */}
-                          <div className="rounded-xl bg-black/30 border border-white/15 p-3 space-y-2">
-                            <div className="flex items-start justify-between gap-3 text-xs border-b border-white/10 pb-2">
-                              <span className="font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0 text-[10px]">
+                          <div className="rounded-xl bg-black/35 border border-white/15 p-2.5 space-y-1.5">
+                            <div className="flex items-start justify-between gap-2 text-[11px] border-b border-white/10 pb-1.5">
+                              <span className="font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0 text-[9px]">
                                 {slide.highlight1Label}
                               </span>
-                              <span className="text-right text-white/90 font-medium leading-snug">
+                              <span className="text-right text-white/90 font-medium leading-tight text-[11px]">
                                 {slide.highlight1Value}
                               </span>
                             </div>
-                            <div className="flex items-start justify-between gap-3 text-xs">
-                              <span className="font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0 text-[10px]">
+                            <div className="flex items-start justify-between gap-2 text-[11px]">
+                              <span className="font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0 text-[9px]">
                                 {slide.highlight2Label}
                               </span>
-                              <span className="text-right text-white/90 font-medium leading-snug">
+                              <span className="text-right text-white/90 font-medium leading-tight text-[11px]">
                                 {slide.highlight2Value}
                               </span>
                             </div>
-                            <div className="pt-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-white/60">
+                            <div className="pt-1 flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-white/60">
                               <span>{slide.footerLabel}</span>
                               <span>Card {String(idx + 1).padStart(2, "0")}</span>
                             </div>
@@ -706,7 +680,7 @@ export default function PortalGatewayShowcase({
                   <button
                     type="button"
                     onClick={() => router.push(slide.ctaHref)}
-                    className="ap-gateway-btn -mt-12 sm:-mt-6 lg:mt-3 inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider cursor-pointer"
+                    className="ap-gateway-btn mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
                   >
                     <span>{slide.ctaLabel}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -716,8 +690,7 @@ export default function PortalGatewayShowcase({
             );
           })}
         </div>
-        </section>
-      </div>
+      </section>
     </>
   );
 }
