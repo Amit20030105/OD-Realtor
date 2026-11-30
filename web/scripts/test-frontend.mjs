@@ -41,8 +41,10 @@ async function runTests() {
   assert.ok(envFile.includes('realtorsDomain'), 'env.ts must export realtorsDomain');
 
   const homePage = read('src/app/page.tsx');
-  assert.ok(homePage.includes('${env.realtorDomain}/realtor'), 'Gateway Card 1 must link to ${env.realtorDomain}/realtor');
-  assert.ok(homePage.includes('${env.realtorsDomain}/realtors'), 'Gateway Card 2 must link to ${env.realtorsDomain}/realtors');
+  assert.ok(homePage.includes('AnimatedPortal'), 'Home page must render AnimatedPortal');
+  const showcase = read('src/components/PortalGatewayShowcase.tsx');
+  assert.ok(showcase.includes('"/realtor"'), 'PortalGatewayShowcase must link to /realtor');
+  assert.ok(showcase.includes('"/realtors"'), 'PortalGatewayShowcase must link to /realtors');
 
   const navbar = read('src/components/hub/HubNavbar.tsx');
   assert.ok(navbar.includes('href="/"'), 'HubNavbar main Gateway logo must link to /');
