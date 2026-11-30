@@ -230,6 +230,16 @@ export default function PortalGatewayShowcase({
 
     scroller.scrollTop = 0;
 
+    // Wheel event redirect: convert vertical wheel directly into smooth horizontal scroll
+    const onWheel = (e: WheelEvent) => {
+      // If user is scrolling vertically with mouse wheel, translate to scroller vertical scroll
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        scroller.scrollTop += e.deltaY;
+      }
+    };
+    section.addEventListener("wheel", onWheel, { passive: false });
+
     const ctx = gsap.context(() => {
       const cardFloats = gsap.utils.toArray<HTMLElement>(".ap-card-float", mover);
       const cardMotions = gsap.utils.toArray<HTMLElement>(".ap-card-motion", mover);
@@ -271,15 +281,17 @@ export default function PortalGatewayShowcase({
 
       // 3. Pinned Horizontal Scroll + Choreography Timeline (scoped to showcase scroller)
       const totalTransitions = slides.length - 1;
+      const scrollDistance = (slides.length - 1) * window.innerWidth;
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           scroller: scroller,
           start: "top top",
           pin: true,
-          scrub: 1,
+          scrub: 0.5,
           invalidateOnRefresh: true,
-          end: () => "+=" + (mover.scrollWidth - window.innerWidth),
+          end: () => "+=" + scrollDistance,
         },
       });
 
@@ -350,6 +362,7 @@ export default function PortalGatewayShowcase({
     const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 120);
 
     return () => {
+      section.removeEventListener("wheel", onWheel);
       clearTimeout(refreshTimer);
       ctx.revert();
     };
@@ -496,12 +509,43 @@ export default function PortalGatewayShowcase({
           </button>
         </div>
 
-        {/* Scroll hint pill */}
-        <div
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none text-[11px] font-bold uppercase tracking-[0.2em] opacity-70"
-          style={{ color: "var(--b)" }}
-        >
-          Scroll to explore cards • 01–04
+        {/* Scroll hint pill & Navigation controls */}
+        <div className="absolute bottom-5 left-0 right-0 z-40 flex items-center justify-between px-6 pointer-events-none">
+          <button
+            type="button"
+            onClick={() => {
+              if (scrollerRef.current) {
+                scrollerRef.current.scrollBy({ top: -window.innerWidth * 0.9, behavior: "smooth" });
+              }
+            }}
+            aria-label="Previous card"
+            className="pointer-events-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-white text-xs font-black uppercase tracking-wider shadow-lg border border-black/10 transition-transform hover:scale-105 cursor-pointer"
+            style={{ color: "var(--b)" }}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Prev</span>
+          </button>
+
+          <div
+            className="text-[11px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full bg-black/20 text-white backdrop-blur-sm"
+          >
+            Scroll or Click Arrows • 01–04
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (scrollerRef.current) {
+                scrollerRef.current.scrollBy({ top: window.innerWidth * 0.9, behavior: "smooth" });
+              }
+            }}
+            aria-label="Next card"
+            className="pointer-events-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-white text-xs font-black uppercase tracking-wider shadow-lg border border-black/10 transition-transform hover:scale-105 cursor-pointer"
+            style={{ color: "var(--b)" }}
+          >
+            <span>Next</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
         {/* Horizontal Flex Mover */}

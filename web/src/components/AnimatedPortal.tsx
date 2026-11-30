@@ -26,11 +26,20 @@ const PORTALS = [
 /* ═══════════════════════════════════════════════════════════════════
    COMPONENT
    ═══════════════════════════════════════════════════════════════════ */
-export default function AnimatedPortal() {
+interface AnimatedPortalProps {
+  onOpenChange?: (open: boolean) => void;
+}
+
+export default function AnimatedPortal({ onOpenChange }: AnimatedPortalProps) {
   const [expanded, setExpanded] = useState<"realtor" | "realtors" | null>(null);
   const [hovered, setHovered] = useState<"realtor" | "realtors" | null>(null);
   const [loaded, setLoaded] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+
+  /* notify parent when open state changes */
+  useEffect(() => {
+    onOpenChange?.(Boolean(expanded));
+  }, [expanded, onOpenChange]);
 
   /* intro animation */
   useEffect(() => {
