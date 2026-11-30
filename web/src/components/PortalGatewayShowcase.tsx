@@ -269,14 +269,16 @@ export default function PortalGatewayShowcase({
       // 3. Natural Document Pinned Horizontal Scroll
       // Pins for exact distance so once cards finish, page vertically scrolls down to offers & footer naturally
       const totalTransitions = slides.length - 1;
-      const scrollDistance = (slides.length - 1) * window.innerWidth * 0.85;
+      const scrollDistance = (slides.length - 1) * window.innerWidth;
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: "top top",
+          start: "top 80px",
           pin: true,
-          scrub: 0.6,
+          pinSpacing: true,
+          scrub: 1,
+          anticipatePin: 1,
           invalidateOnRefresh: true,
           end: () => "+=" + scrollDistance,
           onUpdate: (self) => {
@@ -343,9 +345,9 @@ export default function PortalGatewayShowcase({
   const scrollToSlide = (index: number) => {
     const section = sectionRef.current;
     if (!section) return;
-    const scrollDistance = (slides.length - 1) * window.innerWidth * 0.85;
+    const scrollDistance = (slides.length - 1) * window.innerWidth;
     const progress = index / (slides.length - 1);
-    const targetScroll = section.offsetTop + progress * scrollDistance;
+    const targetScroll = section.offsetTop - 80 + progress * scrollDistance;
     window.scrollTo({ top: targetScroll, behavior: "smooth" });
   };
 
@@ -463,7 +465,7 @@ export default function PortalGatewayShowcase({
 
       <section
         ref={sectionRef}
-        className="w-full h-screen overflow-hidden relative"
+        className="w-full h-[calc(100vh-80px)] overflow-hidden relative"
         style={{ "--b": slides[0].accentColor } as React.CSSProperties}
       >
         {/* Navigation & Progress Bar (Floating at Bottom) */}
