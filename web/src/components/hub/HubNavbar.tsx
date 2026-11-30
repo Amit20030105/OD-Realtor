@@ -75,35 +75,30 @@ function HubNavbarContent() {
         } backdrop-blur-xl`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-14">
             {/* ── Main Gateway Logo (Links to /) ── */}
-            <Link
-              href="/"
-              title="OD Real Estate Group — Gateway Home"
-              className="flex items-center gap-1.5 animated-green-border rounded-2xl px-2 py-1 bg-transparent hover:scale-105 transition-transform cursor-pointer"
-            >
-              <div className="rounded-xl px-1.5 py-0.5 flex items-center justify-center">
+            {/* ── Logos: Both in one bordered container ── */}
+            <div className="flex items-center border-2 border-[#16A34A] rounded-xl">
+              <Link href="/realtor" title="OD Realtor" className="flex items-center px-3 py-1.5">
                 <img
                   src="/realtor.png"
                   alt="OD Realtor"
                   width={96}
-                  height={32}
-                  className="h-8 w-auto object-contain"
+                  height={36}
+                  className="h-9 w-auto object-contain"
                 />
-              </div>
-
-              <div className="w-px h-6 bg-[#16A34A]/30" />
-
-              <div className="rounded-xl px-1.5 py-0.5 flex items-center justify-center">
+              </Link>
+              <div className="w-0.5 h-9 bg-[#16A34A]/50 shrink-0" />
+              <Link href="/realtors" title="OD Realtors" className="flex items-center px-3 py-1.5">
                 <img
                   src="/realtors.png"
                   alt="OD Realtors"
                   width={96}
-                  height={32}
-                  className="h-8 w-auto object-contain"
+                  height={36}
+                  className="h-9 w-auto object-contain"
                 />
-              </div>
-            </Link>
+              </Link>
+            </div>
 
             {/* ── Desktop Nav Links (Contextual to page) ── */}
             <div className="hidden lg:flex items-center gap-7">
