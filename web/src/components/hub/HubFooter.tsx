@@ -63,11 +63,11 @@ export function HubFooter() {
           <div className="flex flex-col items-start gap-2.5">
             <div className="flex items-center gap-2.5 animated-green-border rounded-2xl px-3 py-2 bg-transparent">
               <Link href="/realtor" title="OD Realtor" className="hover:scale-105 transition-transform">
-                <img src="/realtor.png" alt="OD Realtor" className="h-10 w-auto object-contain" />
+                <img src="/realtor.png" alt="OD Realtor" width={110} height={40} className="h-10 w-auto object-contain" />
               </Link>
               <div className="w-px h-6 bg-[#16A34A]/30" />
               <Link href="/realtors" title="OD Realtors" className="hover:scale-105 transition-transform">
-                <img src="/realtors.png" alt="OD Realtors" className="h-10 w-auto object-contain" />
+                <img src="/realtors.png" alt="OD Realtors" width={110} height={40} className="h-10 w-auto object-contain" />
               </Link>
             </div>
             <div className="text-[#374151] text-xs font-semibold tracking-wide pl-1">

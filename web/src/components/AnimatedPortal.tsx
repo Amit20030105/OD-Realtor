@@ -246,6 +246,8 @@ export default function AnimatedPortal() {
           .ap-wrap {
             --ap-h: auto;
             min-height: calc(100svh - 80px);
+            display: flex;
+            flex-direction: column;
           }
 
           .ap-portal-realtor,
@@ -257,21 +259,49 @@ export default function AnimatedPortal() {
             bottom: auto;
             width: 100%;
             height: auto;
-            padding: 40px 20px;
+            padding: 32px 20px;
+            z-index: 10;
           }
 
-          .ap-portal-realtor { padding-bottom: 60px; }
-          .ap-portal-realtors { padding-top: 60px; }
+          .ap-portal-realtor {
+            padding-bottom: 48px;
+          }
+          .ap-portal-realtors {
+            padding-top: 48px;
+          }
+
+          .ap-logo {
+            width: 100px;
+            height: 100px;
+          }
+
+          .ap-name {
+            font-size: 1.25rem;
+            margin: 8px 0 4px;
+          }
+
+          .ap-tagline {
+            font-size: 0.8rem;
+            max-width: 280px;
+          }
+
+          .ap-badge {
+            width: 84px;
+            height: 84px;
+            margin-top: 14px;
+          }
 
           .ap-bg-realtor {
-            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 55%) !important;
+            clip-path: polygon(0 0, 100% 0, 100% 48%, 0 52%) !important;
           }
 
           .ap-bg-realtors {
-            clip-path: polygon(0 55%, 100% 45%, 100% 100%, 0 100%) !important;
+            clip-path: polygon(0 52%, 100% 48%, 100% 100%, 0 100%) !important;
           }
 
-          .ap-seam::after { display: none; }
+          .ap-seam::after {
+            display: none;
+          }
         }
       `}</style>
 
@@ -308,6 +338,8 @@ export default function AnimatedPortal() {
             <img
               src={p.logo}
               alt={p.name}
+              width={140}
+              height={140}
               className="ap-logo"
               key={`logo-${p.id}-${loaded}`}
             />

@@ -86,6 +86,8 @@ function HubNavbarContent() {
                 <img
                   src="/realtor.png"
                   alt="OD Realtor"
+                  width={96}
+                  height={32}
                   className="h-8 w-auto object-contain"
                 />
               </div>
@@ -96,6 +98,8 @@ function HubNavbarContent() {
                 <img
                   src="/realtors.png"
                   alt="OD Realtors"
+                  width={96}
+                  height={32}
                   className="h-8 w-auto object-contain"
                 />
               </div>
