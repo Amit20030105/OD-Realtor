@@ -167,8 +167,8 @@ export default function AnimatedPortal() {
         }
 
         .ap-logo {
-          width: 140px;
-          height: 140px;
+          width: 190px;
+          height: 190px;
           object-fit: contain;
           opacity: 0;
           filter: blur(10px);
@@ -271,8 +271,8 @@ export default function AnimatedPortal() {
           }
 
           .ap-logo {
-            width: 100px;
-            height: 100px;
+            width: 150px;
+            height: 150px;
           }
 
           .ap-name {
@@ -341,7 +341,6 @@ export default function AnimatedPortal() {
               className="ap-logo"
               key={`logo-${p.id}-${loaded}`}
             />
-            <div className={`ap-name ap-name-${p.id}`}>{p.name}</div>
             <div className={`ap-tagline ap-tagline-${p.id}`}>{p.tagline}</div>
 
             <div

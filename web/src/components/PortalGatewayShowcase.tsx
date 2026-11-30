@@ -669,7 +669,7 @@ export default function PortalGatewayShowcase({
                               </span>
                             </div>
                             <div className="pt-1 flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-white/60">
-                              <span>{slide.footerLabel}</span>
+
                               <span>Card {String(idx + 1).padStart(2, "0")}</span>
                             </div>
                           </div>
