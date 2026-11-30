@@ -216,15 +216,19 @@ export default function PortalGatewayShowcase({
   onClose,
 }: PortalGatewayShowcaseProps) {
   const router = useRouter();
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const moverRef = useRef<HTMLDivElement>(null);
 
   const slides = portalId === "realtor" ? REALTOR_SLIDES : REALTORS_SLIDES;
 
   useEffect(() => {
+    const scroller = scrollerRef.current;
     const section = sectionRef.current;
     const mover = moverRef.current;
-    if (!section || !mover) return;
+    if (!scroller || !section || !mover) return;
+
+    scroller.scrollTop = 0;
 
     const ctx = gsap.context(() => {
       const cardFloats = gsap.utils.toArray<HTMLElement>(".ap-card-float", mover);
@@ -265,12 +269,13 @@ export default function PortalGatewayShowcase({
         "--b": slides[0].accentColor,
       });
 
-      // 3. Pinned Horizontal Scroll + Choreography Timeline
+      // 3. Pinned Horizontal Scroll + Choreography Timeline (scoped to showcase scroller)
       const totalTransitions = slides.length - 1;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: "top 80px",
+          scroller: scroller,
+          start: "top top",
           pin: true,
           scrub: 1,
           invalidateOnRefresh: true,
@@ -462,11 +467,15 @@ export default function PortalGatewayShowcase({
         }
       `}</style>
 
-      <section
-        ref={sectionRef}
-        className="w-full h-screen overflow-hidden relative"
-        style={{ "--b": slides[0].accentColor } as React.CSSProperties}
+      <div
+        ref={scrollerRef}
+        className="fixed top-20 left-0 right-0 bottom-0 z-30 overflow-y-auto overflow-x-hidden overscroll-contain"
       >
+        <section
+          ref={sectionRef}
+          className="w-full h-full overflow-hidden relative"
+          style={{ "--b": slides[0].accentColor } as React.CSSProperties}
+        >
         {/* Top Floating Controls: Portal Brand + Back to Split */}
         <div className="absolute top-5 left-5 right-5 z-40 flex items-center justify-between pointer-events-none">
           <div className="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md shadow-md border border-black/10">
@@ -489,7 +498,7 @@ export default function PortalGatewayShowcase({
 
         {/* Scroll hint pill */}
         <div
-          className="absolute bottom-24 left-1/2 -translate-x-1/2 z-30 pointer-events-none text-[11px] font-bold uppercase tracking-[0.2em] opacity-70"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none text-[11px] font-bold uppercase tracking-[0.2em] opacity-70"
           style={{ color: "var(--b)" }}
         >
           Scroll to explore cards • 01–04
@@ -506,7 +515,7 @@ export default function PortalGatewayShowcase({
             return (
               <div
                 key={slide.id}
-                className="w-screen h-full relative flex flex-col items-center justify-center px-4 pb-20 shrink-0 overflow-hidden"
+                className="w-screen h-full relative flex flex-col items-center justify-center px-4 shrink-0 overflow-hidden"
                 style={{ "--btn-hover-text": slide.btnHoverText } as React.CSSProperties}
               >
                 {/* Oversized Watermark Background Typography */}
@@ -653,7 +662,7 @@ export default function PortalGatewayShowcase({
                   <button
                     type="button"
                     onClick={() => router.push(slide.ctaHref)}
-                    className="ap-gateway-btn -mt-10 sm:-mt-4 lg:mt-5 inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider cursor-pointer"
+                    className="ap-gateway-btn -mt-12 sm:-mt-6 lg:mt-3 inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider cursor-pointer"
                   >
                     <span>{slide.ctaLabel}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -663,7 +672,8 @@ export default function PortalGatewayShowcase({
             );
           })}
         </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }
