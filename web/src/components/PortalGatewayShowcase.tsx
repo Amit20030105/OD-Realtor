@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Star, ArrowRight, ArrowLeft, ArrowDown } from "lucide-react";
+import { Star, ArrowRight, ArrowLeft } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -149,66 +149,64 @@ const REALTORS_SLIDES: GatewayCardSlide[] = [
     bgColor: "#0C1F0C",
     accentColor: "#6EE7B7",
     btnHoverText: "#0C1F0C",
-    cardFrameGradient: "linear-gradient(145deg, #047857 0%, #064E3B 55%, #052E16 100%)",
-    artBoxGradient: "linear-gradient(135deg, #064E3B 0%, #0D6938 55%, #10B981 100%)",
+    cardFrameGradient: "linear-gradient(145deg, #16A34A 0%, #163716 55%, #0C1F0C 100%)",
+    artBoxGradient: "linear-gradient(135deg, #064E3B 0%, #0D6938 55%, #16A34A 100%)",
     highlight1Label: "INVENTORY",
     highlight1Value: "Ready commercial & apartment floors",
     highlight2Label: "NETWORK",
     highlight2Value: "Bhubaneswar, Cuttack, Puri & Odisha",
     footerLabel: "OD Realtors • 02/04",
     ctaLabel: "View Resale Buildings",
-    ctaHref: "/properties?brand=realtors",
-    iconPath: "M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6",
+    ctaHref: "/realtors",
+    iconPath: "M3 21V7l9-4 9 4v14M9 21V11l6-3v13M3 10l9-4 9 4",
   },
   {
     id: "resale-flats",
-    stageLabel: "STAGE 03 • OWNER RESALE",
-    title: "READY FLATS & HOMES",
-    badgeMetric: "ZERO COMMISSION",
-    watermark: "RESALE",
-    bgColor: "#E6F4EA",
-    accentColor: "#065F46",
+    stageLabel: "STAGE 03 • READY TO MOVE",
+    title: "RESALE FLATS",
+    badgeMetric: "ZERO FAKE",
+    watermark: "HOMES",
+    bgColor: "#D1FAE5",
+    accentColor: "#064E3B",
     btnHoverText: "#FFFFFF",
-    cardFrameGradient: "linear-gradient(145deg, #065F46 0%, #047857 55%, #34D399 100%)",
-    artBoxGradient: "linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 55%, #86EFAC 100%)",
-    highlight1Label: "SETTLEMENT",
-    highlight1Value: "Direct owner negotiations & instant visits",
-    highlight2Label: "LEGAL DESK",
-    highlight2Value: "Free encumbrance & registry checks",
+    cardFrameGradient: "linear-gradient(145deg, #064E3B 0%, #0D6938 55%, #1F4F1F 100%)",
+    artBoxGradient: "linear-gradient(135deg, #F0FDF4 0%, #BBF7D0 55%, #4ADE80 100%)",
+    highlight1Label: "CONFIGURATIONS",
+    highlight1Value: "Ready-to-move 2BHK & 3BHK homes",
+    highlight2Label: "CONNECT",
+    highlight2Value: "Direct owner contact & genuine deals",
     footerLabel: "OD Realtors • 03/04",
-    ctaLabel: "Discover Resale Flats",
+    ctaLabel: "Browse Resale Flats",
     ctaHref: "/reels?brand=realtors",
-    iconPath: "M3 21V10l4-3v14M7 21V7l5-4 5 4v14M12 21v-6h5v6M17 21V10l4 3v8",
+    iconPath: "M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1",
   },
   {
-    id: "post-property",
-    stageLabel: "STAGE 04 • SELLER PORTAL",
-    title: "POST PROPERTY FREE",
-    badgeMetric: "FREE LISTING",
-    watermark: "CONNECT",
-    bgColor: "#081C10",
+    id: "resale-duplexes",
+    stageLabel: "STAGE 04 • INDEPENDENT LIVING",
+    title: "RESALE DUPLEXES",
+    badgeMetric: "FREEHOLD",
+    watermark: "DUPLEX",
+    bgColor: "#064E3B",
     accentColor: "#A7F3D0",
-    btnHoverText: "#081C10",
-    cardFrameGradient: "linear-gradient(145deg, #10B981 0%, #059669 45%, #022C22 100%)",
-    artBoxGradient: "linear-gradient(135deg, #047857 0%, #064E3B 55%, #10B981 100%)",
-    highlight1Label: "EXPOSURE",
-    highlight1Value: "10,000+ verified buyers across Odisha",
-    highlight2Label: "COMMISSION",
-    highlight2Value: "Keep 100% of your property deal value",
+    btnHoverText: "#064E3B",
+    cardFrameGradient: "linear-gradient(145deg, #34D399 0%, #0D6938 45%, #0C1F0C 100%)",
+    artBoxGradient: "linear-gradient(135deg, #0D6938 0%, #064E3B 55%, #16A34A 100%)",
+    highlight1Label: "OWNERSHIP",
+    highlight1Value: "Independent freehold residences",
+    highlight2Label: "GUIDANCE",
+    highlight2Value: "Inquire directly or via OD Realtors desk",
     footerLabel: "OD Realtors • 04/04",
     ctaLabel: "Enter OD Realtors",
     ctaHref: "/realtors",
-    iconPath: "M12 4v16m8-8H4",
+    iconPath: "M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6",
   },
 ];
 
 const STAR_POSITIONS = [
-  { top: "12%", left: "8%", size: 14 },
-  { top: "22%", right: "12%", size: 18 },
-  { bottom: "24%", left: "14%", size: 16 },
-  { bottom: "16%", right: "10%", size: 20 },
-  { top: "45%", left: "28%", size: 12 },
-  { top: "52%", right: "26%", size: 14 },
+  { top: "14%", left: "12%", size: 22 },
+  { top: "22%", right: "14%", size: 16 },
+  { bottom: "22%", left: "16%", size: 18 },
+  { bottom: "16%", right: "12%", size: 24 },
 ];
 
 export default function PortalGatewayShowcase({
@@ -230,8 +228,22 @@ export default function PortalGatewayShowcase({
     if (!section || !mover) return;
 
     const ctx = gsap.context(() => {
-      // Background star twinkling
-      const stars = section.querySelectorAll(".ap-twinkle-star");
+      const cardFloats = gsap.utils.toArray<HTMLElement>(".ap-card-float", mover);
+      const cardMotions = gsap.utils.toArray<HTMLElement>(".ap-card-motion", mover);
+      const stars = gsap.utils.toArray<HTMLElement>(".ap-twinkle-star", section);
+
+      // 1. Continuous gentle floating animation on each card
+      cardFloats.forEach((el, idx) => {
+        gsap.to(el, {
+          y: 12,
+          duration: 2.2 + idx * 0.15,
+          repeat: -1,
+          yoyo: true,
+          ease: "power1.inOut",
+        });
+      });
+
+      // 2. Subtle twinkling 4-point star SVGs
       stars.forEach((star, idx) => {
         gsap.fromTo(
           star,
@@ -254,11 +266,10 @@ export default function PortalGatewayShowcase({
         "--b": slides[0].accentColor,
       });
 
-      // Total horizontal translation
+      // 3. Natural Document Pinned Horizontal Scroll
+      // Pins for exact distance so once cards finish, page vertically scrolls down to offers & footer naturally
       const totalTransitions = slides.length - 1;
-      const isMobile = window.innerWidth < 768;
-      // Controlled scroll distance so user can smoothly finish cards and transition into vertical page
-      const scrollDistance = isMobile ? 800 : 1400;
+      const scrollDistance = (slides.length - 1) * window.innerWidth;
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -266,7 +277,8 @@ export default function PortalGatewayShowcase({
           start: "top 80px",
           pin: true,
           pinSpacing: true,
-          scrub: 0.6,
+          scrub: 1,
+          anticipatePin: 1,
           invalidateOnRefresh: true,
           end: () => "+=" + scrollDistance,
           onUpdate: (self) => {
@@ -279,7 +291,7 @@ export default function PortalGatewayShowcase({
         },
       });
 
-      // Pure horizontal mover translation (no crazy vertical card flying!)
+      // Horizontal mover translation
       tl.to(
         mover,
         {
@@ -290,9 +302,12 @@ export default function PortalGatewayShowcase({
         0
       );
 
-      // Background color smooth interpolation
+      // Background color & card choreography
       for (let i = 0; i < totalTransitions; i++) {
         const nextSlide = slides[i + 1];
+        const outCard = cardMotions[i];
+        const inCard = cardMotions[i + 1];
+
         tl.to(
           section,
           {
@@ -303,6 +318,19 @@ export default function PortalGatewayShowcase({
           },
           i
         );
+
+        if (outCard && inCard) {
+          if (i === 0) {
+            tl.to(outCard, { yPercent: -100, xPercent: -50, rotation: -15, duration: 1, ease: "power1.inOut" }, i);
+            tl.from(inCard, { yPercent: 100, xPercent: 50, rotation: 15, duration: 1, ease: "power1.inOut" }, i);
+          } else if (i === 1) {
+            tl.to(outCard, { yPercent: 100, xPercent: -50, rotation: 15, duration: 1, ease: "power1.inOut" }, i);
+            tl.from(inCard, { yPercent: -100, xPercent: 50, rotation: -15, duration: 1, ease: "power1.inOut" }, i);
+          } else {
+            tl.to(outCard, { scale: 0.6, duration: 1, ease: "power1.inOut" }, i);
+            tl.from(inCard, { scale: 1.4, duration: 1, ease: "power1.inOut" }, i);
+          }
+        }
       }
     }, sectionRef);
 
@@ -317,26 +345,10 @@ export default function PortalGatewayShowcase({
   const scrollToSlide = (index: number) => {
     const section = sectionRef.current;
     if (!section) return;
-    const isMobile = window.innerWidth < 768;
-    const scrollDistance = isMobile ? 800 : 1400;
+    const scrollDistance = (slides.length - 1) * window.innerWidth;
     const progress = index / (slides.length - 1);
     const targetScroll = section.offsetTop - 80 + progress * scrollDistance;
     window.scrollTo({ top: targetScroll, behavior: "smooth" });
-  };
-
-  const handleNextOrDown = () => {
-    if (currentIdx < slides.length - 1) {
-      scrollToSlide(currentIdx + 1);
-    } else {
-      // On last slide, smoothly scroll down into next vertical section
-      const section = sectionRef.current;
-      if (section) {
-        const isMobile = window.innerWidth < 768;
-        const scrollDistance = isMobile ? 800 : 1400;
-        const targetScroll = section.offsetTop - 80 + scrollDistance + 150;
-        window.scrollTo({ top: targetScroll, behavior: "smooth" });
-      }
-    }
   };
 
   const isDarkBg = (hex: string) => {
@@ -350,18 +362,10 @@ export default function PortalGatewayShowcase({
   return (
     <>
       <style>{`
-        /* Card height reduced by 20% for perfect vertical clearance */
-        .collectible-card-shell {
-          width: min(380px, 86vw);
-          height: 338px;
-          perspective: 1200px;
-          position: relative;
-        }
-
         @media (max-width: 640px) {
           .collectible-card-shell {
-            width: min(320px, 92vw);
-            height: 298px;
+            width: min(340px, 92vw);
+            height: 380px;
           }
         }
 
@@ -369,15 +373,15 @@ export default function PortalGatewayShowcase({
           position: relative;
           width: 100%;
           height: 100%;
-          border-radius: 16px;
-          padding: 10px;
+          border-radius: 18px;
+          padding: 12px;
           transform-style: preserve-3d;
           transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-          box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+          box-shadow: 0 22px 45px rgba(0, 0, 0, 0.32);
           overflow: hidden;
         }
 
-        /* 4 invisible hover tilt quadrants */
+        /* 4 invisible hover quadrants */
         .hover-zone {
           position: absolute;
           width: 50%;
@@ -390,39 +394,39 @@ export default function PortalGatewayShowcase({
         .hover-zone.br { bottom: 0; right: 0; }
 
         .collectible-card-shell:has(.hover-zone.tl:hover) .playing-card {
-          transform: rotateX(10deg) rotateY(-12deg);
-          box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+          transform: rotateX(15deg) rotateY(-18deg);
+          box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6);
         }
         .collectible-card-shell:has(.hover-zone.tr:hover) .playing-card {
-          transform: rotateX(10deg) rotateY(12deg);
-          box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+          transform: rotateX(15deg) rotateY(18deg);
+          box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6);
         }
         .collectible-card-shell:has(.hover-zone.bl:hover) .playing-card {
-          transform: rotateX(-10deg) rotateY(-12deg);
-          box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+          transform: rotateX(-15deg) rotateY(-18deg);
+          box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6);
         }
         .collectible-card-shell:has(.hover-zone.br:hover) .playing-card {
-          transform: rotateX(-10deg) rotateY(12deg);
-          box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+          transform: rotateX(-15deg) rotateY(18deg);
+          box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6);
         }
 
         /* Holographic rainbow shimmer */
         .shimmer {
           position: absolute;
           inset: 0;
-          border-radius: 16px;
+          border-radius: 18px;
           pointer-events: none;
           z-index: 15;
           mix-blend-mode: color-dodge;
-          opacity: 0.28;
+          opacity: 0.3;
           background: linear-gradient(
             125deg,
             rgba(255, 0, 128, 0.12) 0%,
-            rgba(255, 204, 0, 0.22) 20%,
-            rgba(0, 255, 170, 0.24) 40%,
-            rgba(0, 162, 255, 0.22) 60%,
-            rgba(204, 0, 255, 0.2) 80%,
-            rgba(255, 255, 255, 0.16) 100%
+            rgba(255, 204, 0, 0.25) 20%,
+            rgba(0, 255, 170, 0.28) 40%,
+            rgba(0, 162, 255, 0.25) 60%,
+            rgba(204, 0, 255, 0.22) 80%,
+            rgba(255, 255, 255, 0.18) 100%
           );
           background-size: 220% 220%;
           background-position: 50% 50%;
@@ -430,19 +434,19 @@ export default function PortalGatewayShowcase({
         }
 
         .collectible-card-shell:has(.hover-zone.tl:hover) .shimmer {
-          opacity: 0.6;
+          opacity: 0.7;
           background-position: 15% 15%;
         }
         .collectible-card-shell:has(.hover-zone.tr:hover) .shimmer {
-          opacity: 0.6;
+          opacity: 0.7;
           background-position: 85% 15%;
         }
         .collectible-card-shell:has(.hover-zone.bl:hover) .shimmer {
-          opacity: 0.6;
+          opacity: 0.7;
           background-position: 15% 85%;
         }
         .collectible-card-shell:has(.hover-zone.br:hover) .shimmer {
-          opacity: 0.6;
+          opacity: 0.7;
           background-position: 85% 85%;
         }
 
@@ -464,25 +468,26 @@ export default function PortalGatewayShowcase({
         className="w-full h-[calc(100vh-80px)] overflow-hidden relative"
         style={{ "--b": slides[0].accentColor } as React.CSSProperties}
       >
-        {/* Animated Bottom Control Dock (Crystal Clear, High Contrast) */}
-        <div className="absolute bottom-5 left-0 right-0 z-40 flex items-center justify-between px-5 sm:px-12 pointer-events-none">
+        {/* Navigation & Progress Bar (Floating at Bottom) */}
+        <div className="absolute bottom-6 left-0 right-0 z-40 flex items-center justify-between px-6 sm:px-12 pointer-events-none">
           {/* Animated Prev Button */}
           <button
             type="button"
             onClick={() => scrollToSlide(Math.max(0, currentIdx - 1))}
             disabled={currentIdx === 0}
             aria-label="Previous card"
-            className="group pointer-events-auto inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#0D331A] text-white text-xs font-black uppercase tracking-wider shadow-2xl border-2 border-[#C9A84C] hover:bg-[#165A36] transition-all duration-300 hover:scale-105 active:scale-95 disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            className="group pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-white text-xs font-black uppercase tracking-wider shadow-2xl border-2 border-black/15 transition-all duration-300 hover:scale-105 active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            style={{ color: "#0F2918" }}
           >
-            <div className="w-5 h-5 rounded-full bg-[#C9A84C] text-[#0D331A] flex items-center justify-center transition-transform group-hover:-translate-x-0.5">
-              <ArrowLeft className="w-3 h-3 stroke-[2.5]" />
+            <div className="w-5 h-5 rounded-full bg-[#0D331A] text-white flex items-center justify-center transition-transform group-hover:-translate-x-0.5">
+              <ArrowLeft className="w-3 h-3" />
             </div>
-            <span className="font-extrabold text-[#DFC06A]">PREV</span>
+            <span className="font-extrabold text-[#0D331A]">PREV</span>
           </button>
 
           {/* Center Interactive Pill & Dot Indicators */}
-          <div className="pointer-events-auto flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-2 rounded-full bg-[#0D331A]/95 backdrop-blur-md shadow-2xl border border-[#C9A84C]/50 text-white">
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#DFC06A]">
+          <div className="pointer-events-auto flex items-center gap-3 px-5 py-2 rounded-full bg-black/75 backdrop-blur-md shadow-2xl border border-white/20 text-white">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#EDD48E]">
               {String(currentIdx + 1).padStart(2, "0")} / 04
             </span>
             <div className="flex items-center gap-1.5">
@@ -494,31 +499,27 @@ export default function PortalGatewayShowcase({
                   aria-label={`Go to slide ${dotIdx + 1}`}
                   className="transition-all duration-300 rounded-full cursor-pointer"
                   style={{
-                    width: dotIdx === currentIdx ? "18px" : "6px",
+                    width: dotIdx === currentIdx ? "20px" : "6px",
                     height: "6px",
-                    backgroundColor: dotIdx === currentIdx ? "#DFC06A" : "rgba(255,255,255,0.35)",
+                    backgroundColor: dotIdx === currentIdx ? "#EDD48E" : "rgba(255,255,255,0.35)",
                   }}
                 />
               ))}
             </div>
           </div>
 
-          {/* Animated Next / Scroll Down Button */}
+          {/* Animated Next Button */}
           <button
             type="button"
-            onClick={handleNextOrDown}
-            aria-label="Next card or scroll down"
-            className="group pointer-events-auto inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#0D331A] text-white text-xs font-black uppercase tracking-wider shadow-2xl border-2 border-[#C9A84C] hover:bg-[#165A36] transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+            onClick={() => scrollToSlide(Math.min(slides.length - 1, currentIdx + 1))}
+            disabled={currentIdx === slides.length - 1}
+            aria-label="Next card"
+            className="group pointer-events-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-white text-xs font-black uppercase tracking-wider shadow-2xl border-2 border-black/15 transition-all duration-300 hover:scale-105 active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            style={{ color: "#0F2918" }}
           >
-            <span className="font-extrabold text-[#DFC06A]">
-              {currentIdx === slides.length - 1 ? "SCROLL DOWN" : "NEXT"}
-            </span>
-            <div className="w-5 h-5 rounded-full bg-[#C9A84C] text-[#0D331A] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-              {currentIdx === slides.length - 1 ? (
-                <ArrowDown className="w-3 h-3 stroke-[2.5]" />
-              ) : (
-                <ArrowRight className="w-3 h-3 stroke-[2.5]" />
-              )}
+            <span className="font-extrabold text-[#0D331A]">NEXT</span>
+            <div className="w-5 h-5 rounded-full bg-[#0D331A] text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+              <ArrowRight className="w-3 h-3" />
             </div>
           </button>
         </div>
@@ -543,7 +544,7 @@ export default function PortalGatewayShowcase({
                   className="absolute inset-0 flex items-center justify-center select-none pointer-events-none overflow-hidden"
                 >
                   <span
-                    className="uppercase font-black text-[24vw] sm:text-[18vw] lg:text-[14vw] leading-none tracking-tighter opacity-[0.08] transition-colors duration-300"
+                    className="uppercase font-black text-[25vw] sm:text-[20vw] lg:text-[15vw] leading-none tracking-tighter opacity-[0.09] transition-colors duration-300"
                     style={{ color: "var(--b)" }}
                   >
                     {slide.watermark}
@@ -569,108 +570,108 @@ export default function PortalGatewayShowcase({
                   </svg>
                 ))}
 
-                {/* Card Choreography Wrapper */}
-                <div className="relative z-10 flex flex-col items-center">
-                  <div className="collectible-card-shell">
-                    {/* 4 Invisible Hover Tilt Quadrants */}
-                    <div className="hover-zone tl" />
-                    <div className="hover-zone tr" />
-                    <div className="hover-zone bl" />
-                    <div className="hover-zone br" />
+                {/* Card Choreography Wrapper + Floating Motion Wrapper */}
+                <div className="ap-card-motion relative z-10 flex flex-col items-center">
+                  <div className="ap-card-float">
+                    <div className="collectible-card-shell scale-[0.65] sm:scale-75 md:scale-90 lg:scale-100 origin-center">
+                      {/* 4 Invisible Hover Tilt Quadrants */}
+                      <div className="hover-zone tl" />
+                      <div className="hover-zone tr" />
+                      <div className="hover-zone bl" />
+                      <div className="hover-zone br" />
 
-                    {/* 3D Collectible Playing Card */}
-                    <div
-                      className="playing-card flex flex-col justify-between text-white"
-                      style={{ background: slide.cardFrameGradient }}
-                    >
-                      {/* Holographic Shimmer Overlay */}
-                      <div className="shimmer" />
+                      {/* 3D Collectible Playing Card */}
+                      <div
+                        className="playing-card flex flex-col justify-between text-white"
+                        style={{ background: slide.cardFrameGradient }}
+                      >
+                        {/* Holographic Shimmer Overlay */}
+                        <div className="shimmer" />
 
-                      {/* Card Inner Border */}
-                      <div className="relative z-10 flex flex-col h-full rounded-[12px] border border-white/20 bg-black/15 p-3 sm:p-3.5 justify-between">
-                        {/* Header */}
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <div className="text-[8px] sm:text-[8.5px] font-bold tracking-[0.16em] uppercase text-[#EDD48E]">
-                              {slide.stageLabel}
+                        {/* Card Inner Border */}
+                        <div className="relative z-10 flex flex-col h-full rounded-[12px] border border-white/20 bg-black/15 p-4 justify-between">
+                          {/* Header */}
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <div className="text-[9px] font-bold tracking-[0.16em] uppercase text-[#EDD48E]">
+                                {slide.stageLabel}
+                              </div>
+                              <h2 className="text-base sm:text-lg font-black uppercase tracking-tight text-white leading-tight mt-0.5">
+                                {slide.title}
+                              </h2>
                             </div>
-                            <h2 className="text-sm sm:text-base font-black uppercase tracking-tight text-white leading-tight mt-0.5">
-                              {slide.title}
-                            </h2>
+                            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[10px] font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0">
+                              <Star className="w-3 h-3 fill-current" />
+                              <span>{slide.badgeMetric}</span>
+                            </div>
                           </div>
-                          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-[9px] font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0">
-                            <Star className="w-2.5 h-2.5 fill-current" />
-                            <span>{slide.badgeMetric}</span>
-                          </div>
-                        </div>
 
-                        {/* Art / Visual Box (Height optimized by 20%) */}
-                        <div
-                          className="relative my-1.5 flex-1 rounded-xl overflow-hidden border border-white/25 flex flex-col items-center justify-center p-2.5"
-                          style={{
-                            background: slide.artBoxGradient,
-                            transform: "translateZ(18px)",
-                          }}
-                        >
-                          {/* Subtle watermark pattern icon */}
-                          <svg
-                            className="absolute right-2 bottom-2 w-16 h-16 opacity-15 pointer-events-none"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke={darkArt ? "#FFFFFF" : "#0A2E18"}
-                            strokeWidth="1.2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
+                          {/* Art / Visual Box */}
+                          <div
+                            className="relative my-2 flex-1 rounded-xl overflow-hidden border border-white/25 flex flex-col items-center justify-center p-3"
+                            style={{
+                              background: slide.artBoxGradient,
+                              transform: "translateZ(24px)",
+                            }}
                           >
-                            <path d={slide.iconPath} />
-                          </svg>
-
-                          <div className="relative z-10 flex flex-col items-center text-center">
-                            <div className="w-11 h-11 rounded-xl bg-white/95 shadow-md p-1.5 flex items-center justify-center mb-1">
-                              <img
-                                src={portalLogo}
-                                alt={portalName}
-                                width={36}
-                                height={36}
-                                className="w-full h-full object-contain"
-                              />
-                            </div>
-                            <div
-                              className="text-[10px] font-black uppercase tracking-[0.2em]"
-                              style={{ color: darkArt ? "#FFFFFF" : "#0A2E18" }}
+                            {/* Subtle watermark pattern icon */}
+                            <svg
+                              className="absolute right-2 bottom-2 w-20 h-20 opacity-15 pointer-events-none"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke={darkArt ? "#FFFFFF" : "#0A2E18"}
+                              strokeWidth="1.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
                             >
-                              {portalName}
-                            </div>
-                            <div
-                              className="text-[9px] font-semibold mt-0.5 opacity-80"
-                              style={{ color: darkArt ? "#E2EFE6" : "#1B5E35" }}
-                            >
-                              Odisha&apos;s Premier Real Estate Network
-                            </div>
-                          </div>
-                        </div>
+                              <path d={slide.iconPath} />
+                            </svg>
 
-                        {/* Info Panel (2 compact rows + footer) */}
-                        <div className="rounded-xl bg-black/35 border border-white/15 p-2 space-y-1">
-                          <div className="flex items-start justify-between gap-2 text-[10px] border-b border-white/10 pb-1">
-                            <span className="font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0 text-[8.5px]">
-                              {slide.highlight1Label}
-                            </span>
-                            <span className="text-right text-white/90 font-medium leading-tight text-[10px]">
-                              {slide.highlight1Value}
-                            </span>
+                            <div className="relative z-10 flex flex-col items-center text-center">
+                              <div className="w-14 h-14 rounded-xl bg-white/90 shadow-md p-1.5 flex items-center justify-center mb-1.5">
+                                <img
+                                  src={portalLogo}
+                                  alt={portalName}
+                                  className="w-full h-full object-contain"
+                                />
+                              </div>
+                              <div
+                                className="text-[11px] font-black uppercase tracking-[0.2em]"
+                                style={{ color: darkArt ? "#FFFFFF" : "#0A2E18" }}
+                              >
+                                {portalName}
+                              </div>
+                              <div
+                                className="text-[10px] font-semibold mt-0.5 opacity-80"
+                                style={{ color: darkArt ? "#E2EFE6" : "#1B5E35" }}
+                              >
+                                Odisha&apos;s Premier Real Estate Network
+                              </div>
+                            </div>
                           </div>
-                          <div className="flex items-start justify-between gap-2 text-[10px]">
-                            <span className="font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0 text-[8.5px]">
-                              {slide.highlight2Label}
-                            </span>
-                            <span className="text-right text-white/90 font-medium leading-tight text-[10px]">
-                              {slide.highlight2Value}
-                            </span>
-                          </div>
-                          <div className="pt-0.5 flex items-center justify-between text-[8.5px] font-bold uppercase tracking-widest text-white/60">
-                            <span>{slide.footerLabel}</span>
-                            <span>Card {String(idx + 1).padStart(2, "0")}</span>
+
+                          {/* Info Panel (2 clean rows + footer) */}
+                          <div className="rounded-xl bg-black/35 border border-white/15 p-2.5 space-y-1.5">
+                            <div className="flex items-start justify-between gap-2 text-[11px] border-b border-white/10 pb-1.5">
+                              <span className="font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0 text-[9px]">
+                                {slide.highlight1Label}
+                              </span>
+                              <span className="text-right text-white/90 font-medium leading-tight text-[11px]">
+                                {slide.highlight1Value}
+                              </span>
+                            </div>
+                            <div className="flex items-start justify-between gap-2 text-[11px]">
+                              <span className="font-extrabold uppercase tracking-wider text-[#EDD48E] shrink-0 text-[9px]">
+                                {slide.highlight2Label}
+                              </span>
+                              <span className="text-right text-white/90 font-medium leading-tight text-[11px]">
+                                {slide.highlight2Value}
+                              </span>
+                            </div>
+                            <div className="pt-1 flex items-center justify-between text-[9px] font-bold uppercase tracking-widest text-white/60">
+                              <span>{slide.footerLabel}</span>
+                              <span>Card {String(idx + 1).padStart(2, "0")}</span>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -681,10 +682,10 @@ export default function PortalGatewayShowcase({
                   <button
                     type="button"
                     onClick={() => router.push(slide.ctaHref)}
-                    className="ap-gateway-btn mt-3 inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
+                    className="ap-gateway-btn mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider cursor-pointer shadow-md"
                   >
                     <span>{slide.ctaLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>

@@ -338,8 +338,6 @@ export default function AnimatedPortal() {
             <img
               src={p.logo}
               alt={p.name}
-              width={140}
-              height={140}
               className="ap-logo"
               key={`logo-${p.id}-${loaded}`}
             />
