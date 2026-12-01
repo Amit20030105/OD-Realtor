@@ -274,7 +274,7 @@ export default function PortalGatewayShowcase({
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: "top 80px",
+          start: "top 56px",
           pin: true,
           pinSpacing: true,
           scrub: 1,
@@ -347,7 +347,7 @@ export default function PortalGatewayShowcase({
     if (!section) return;
     const scrollDistance = (slides.length - 1) * window.innerWidth;
     const progress = index / (slides.length - 1);
-    const targetScroll = section.offsetTop - 80 + progress * scrollDistance;
+    const targetScroll = section.offsetTop - 56 + progress * scrollDistance;
     window.scrollTo({ top: targetScroll, behavior: "smooth" });
   };
 
@@ -465,7 +465,7 @@ export default function PortalGatewayShowcase({
 
       <section
         ref={sectionRef}
-        className="w-full h-[calc(100vh-80px)] overflow-hidden relative"
+        className="w-full h-[calc(100vh-56px)] overflow-hidden relative"
         style={{ "--b": slides[0].accentColor } as React.CSSProperties}
       >
         {/* Navigation & Progress Bar (Floating at Bottom) */}

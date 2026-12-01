@@ -156,7 +156,13 @@ export function PropertyVideoGrid({
         if (res.ok) {
           const json = await res.json();
           if (json.data && Array.isArray(json.data) && json.data.length > 0) {
-            setReels(json.data);
+            const normalized: PropertyVideoCardData[] = json.data.map(
+              (item: PropertyVideoCardData & { _id?: string }, idx: number) => ({
+                ...item,
+                id: String(item.id || item._id || `reel-${idx}`),
+              })
+            );
+            setReels(normalized);
             return;
           }
         }
@@ -263,9 +269,9 @@ export function PropertyVideoGrid({
         margin: '0 auto',
         padding: '0 16px',
       }}>
-        {displayedReels.map(card => (
+        {displayedReels.map((card, idx) => (
           <PropertyVideoCard
-            key={card.id}
+            key={card.id || card._id || `${card.title}-${idx}`}
             card={card}
             onPlayClick={handlePlay}
             onInterestClick={handleInterest}

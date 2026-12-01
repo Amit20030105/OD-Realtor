@@ -6,6 +6,7 @@ import { Button } from './ui/Button';
 
 export interface PropertyVideoCardData {
   id: string;
+  _id?: string;
   title: string;
   location?: string;
   city?: string;

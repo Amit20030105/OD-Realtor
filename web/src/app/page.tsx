@@ -13,7 +13,7 @@ export default function Home() {
       <HubNavbar />
 
       {/* ── MAIN CONTENT ── */}
-      <main className="flex-1 flex flex-col pt-20">
+      <main className="flex-1 flex flex-col pt-14">
         {/* ── ANIMATED PORTAL GATEWAY (replaces old dual-card section) ── */}
         <AnimatedPortal />
 
