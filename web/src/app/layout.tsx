@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { PageLoader } from "@/components/common/PageLoader";
+import { getBrandFromHost, getConfiguredDomains } from "@/lib/domains";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -17,14 +19,28 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://odrealtor.com"),
-  title: {
-    default: "OD Realtor & OD Realtors | Best Real Estate Agency & Property in Bhubaneswar, Odisha",
-    template: "%s | OD Realtor Group Odisha"
-  },
-  description:
-    "OD Realtor (odrealtor.com) is Odisha's #1 verified real estate company. Buy, sell & invest in luxury villas, brand new flats, 2BHK/3BHK apartments, duplexes, commercial land & resale properties in Bhubaneswar, Cuttack, Puri & across India. 100% RERA registered with direct owner contact and audited developer inventory.",
+export async function generateMetadata(): Promise<Metadata> {
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "";
+  const isRealtors = getBrandFromHost(host) === "realtors";
+  const { realtorOrigin, realtorsOrigin } = getConfiguredDomains();
+  const activeUrl = isRealtors ? realtorsOrigin : realtorOrigin;
+  const activeLogo = isRealtors ? `${realtorsOrigin}/realtors.png` : `${realtorOrigin}/realtor.png`;
+
+  return {
+    metadataBase: new URL(activeUrl),
+    title: isRealtors
+      ? {
+          default: "OD Realtors | Verified Resale Properties, Plots & Real Estate Marketplace in Odisha",
+          template: "%s | OD Realtors Odisha",
+        }
+      : {
+          default: "OD Realtor & OD Realtors | Best Real Estate Agency & Property in Bhubaneswar, Odisha",
+          template: "%s | OD Realtor Group Odisha",
+        },
+    description: isRealtors
+      ? "OD Realtors (odrealtors.com) is Odisha's open real estate marketplace. Buy & sell verified resale flats, duplexes, residential plots, and commercial properties directly from owners and verified dealers across Bhubaneswar, Cuttack & Puri."
+      : "OD Realtor (odrealtor.com) is Odisha's #1 verified real estate company. Buy, sell & invest in luxury villas, brand new flats, 2BHK/3BHK apartments, duplexes, commercial land & resale properties in Bhubaneswar, Cuttack, Puri & across India. 100% RERA registered with direct owner contact and audited developer inventory.",
   keywords: [
     // Brand Variations & Direct Lookups
     "od realtor",
@@ -111,119 +127,140 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  openGraph: {
-    title: "OD Realtor & OD Realtors | Verified Properties & Luxury Real Estate in Odisha",
-    description: "Explore 100% RERA verified flats, luxury villas, duplexes, plots, and resale properties across Bhubaneswar, Cuttack & Puri with direct video walkthroughs.",
-    url: "https://odrealtor.com",
-    siteName: "OD Realtor Group",
-    images: [
-      {
-        url: "https://odrealtor.com/realtor.png",
-        width: 1200,
-        height: 630,
-        alt: "OD Realtor & OD Realtors - Buy, Sell & Discover Properties in Odisha",
-      },
-    ],
-    locale: "en_IN",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "OD Realtor & OD Realtors — Real Estate Portal Odisha",
-    description: "Buy & Sell verified flats, luxury villas, duplexes and plots across Bhubaneswar, Cuttack & Puri with zero fake listings.",
-    images: ["https://odrealtor.com/realtor.png"],
-    site: "@odrealtor",
-    creator: "@odrealtor",
-  },
-  alternates: {
-    canonical: "https://odrealtor.com",
-  },
-};
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://odrealtor.com/#website",
-      "url": "https://odrealtor.com",
-      "name": "OD Realtor",
-      "alternateName": ["OD Realtors", "OD Realtor Group", "odrealtor.com", "odrealtors.com"],
-      "description": "Odisha's premier verified real estate network for luxury homes, flats, villas, plots and commercial properties.",
-      "publisher": {
-        "@id": "https://odrealtor.com/#organization"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://odrealtor.com/properties?search={search_term_string}"
+    openGraph: {
+      title: isRealtors
+        ? "OD Realtors | Open Property Marketplace & Verified Resale in Odisha"
+        : "OD Realtor & OD Realtors | Verified Properties & Luxury Real Estate in Odisha",
+      description: isRealtors
+        ? "Browse verified resale flats, plots, duplexes & commercial listings directly on OD Realtors (odrealtors.com) across Bhubaneswar, Cuttack & Puri."
+        : "Explore 100% RERA verified flats, luxury villas, duplexes, plots, and resale properties across Bhubaneswar, Cuttack & Puri with direct video walkthroughs.",
+      url: activeUrl,
+      siteName: isRealtors ? "OD Realtors" : "OD Realtor Group",
+      images: [
+        {
+          url: activeLogo,
+          width: 1200,
+          height: 630,
+          alt: isRealtors
+            ? "OD Realtors - Open Real Estate Marketplace in Odisha"
+            : "OD Realtor & OD Realtors - Buy, Sell & Discover Properties in Odisha",
         },
-        "query-input": "required name=search_term_string"
-      },
-      "inLanguage": "en-IN"
+      ],
+      locale: "en_IN",
+      type: "website",
     },
-    {
-      "@type": ["RealEstateAgent", "Organization"],
-      "@id": "https://odrealtor.com/#organization",
-      "name": "OD Realtor Group",
-      "alternateName": ["OD Realtor", "OD Realtors"],
-      "url": "https://odrealtor.com",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://odrealtor.com/realtor.png",
-        "caption": "OD Realtor Logo"
-      },
-      "image": "https://odrealtor.com/realtor.png",
-      "description": "Top real estate company and property marketplace in Odisha, specializing in RERA approved developer inventory, luxury villas, brand new apartments, and direct owner resale properties.",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Plot No. 104, District Centre, Chandrasekharpur",
-        "addressLocality": "Bhubaneswar",
-        "addressRegion": "Odisha",
-        "postalCode": "751016",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "20.3248",
-        "longitude": "85.8189"
-      },
-      "telephone": "+91-9337413533",
-      "email": "contact@odrealtor.com",
-      "priceRange": "₹₹ - ₹₹₹₹",
-      "areaServed": [
-        { "@type": "City", "name": "Bhubaneswar" },
-        { "@type": "City", "name": "Cuttack" },
-        { "@type": "City", "name": "Puri" },
-        { "@type": "City", "name": "Rourkela" },
-        { "@type": "City", "name": "Sambalpur" },
-        { "@type": "AdministrativeArea", "name": "Odisha" },
-        { "@type": "Country", "name": "India" }
-      ],
-      "knowsAbout": [
-        "Real Estate Development",
-        "Property Management",
-        "Flats for Sale in Bhubaneswar",
-        "Luxury Villas Odisha",
-        "Commercial Land Investment",
-        "ORERA Verification",
-        "Resale Real Estate Marketplace"
-      ],
-      "sameAs": [
-        "https://instagram.com/odrealtor",
-        "https://facebook.com/odrealtor",
-        "https://youtube.com/@odrealtor"
-      ]
-    }
-  ]
-};
+    twitter: {
+      card: "summary_large_image",
+      title: isRealtors
+        ? "OD Realtors — Verified Real Estate Marketplace Odisha"
+        : "OD Realtor & OD Realtors — Real Estate Portal Odisha",
+      description: isRealtors
+        ? "List or find verified resale flats, plots, and duplexes directly from owners across Bhubaneswar, Cuttack & Puri."
+        : "Buy & Sell verified flats, luxury villas, duplexes and plots across Bhubaneswar, Cuttack & Puri with zero fake listings.",
+      images: [activeLogo],
+      site: isRealtors ? "@odrealtors" : "@odrealtor",
+      creator: isRealtors ? "@odrealtors" : "@odrealtor",
+    },
+    alternates: {
+      canonical: activeUrl,
+    },
+  };
+}
 
-export default function RootLayout({
+function buildStructuredData(isRealtors: boolean, activeUrl: string, activeLogo: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${activeUrl}/#website`,
+        "url": activeUrl,
+        "name": isRealtors ? "OD Realtors" : "OD Realtor",
+        "alternateName": ["OD Realtors", "OD Realtor Group", "odrealtor.com", "odrealtors.com"],
+        "description": "Odisha's premier verified real estate network for luxury homes, flats, villas, plots and commercial properties.",
+        "publisher": {
+          "@id": `${activeUrl}/#organization`
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": `${activeUrl}/properties?search={search_term_string}`
+          },
+          "query-input": "required name=search_term_string"
+        },
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": ["RealEstateAgent", "Organization"],
+        "@id": `${activeUrl}/#organization`,
+        "name": isRealtors ? "OD Realtors" : "OD Realtor Group",
+        "alternateName": ["OD Realtor", "OD Realtors"],
+        "url": activeUrl,
+        "logo": {
+          "@type": "ImageObject",
+          "url": activeLogo,
+          "caption": isRealtors ? "OD Realtors Logo" : "OD Realtor Logo"
+        },
+        "image": activeLogo,
+        "description": "Top real estate company and property marketplace in Odisha, specializing in RERA approved developer inventory, luxury villas, brand new apartments, and direct owner resale properties.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Plot No. 104, District Centre, Chandrasekharpur",
+          "addressLocality": "Bhubaneswar",
+          "addressRegion": "Odisha",
+          "postalCode": "751016",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "20.3248",
+          "longitude": "85.8189"
+        },
+        "telephone": "+91-9337413533",
+        "email": "contact@odrealtor.com",
+        "priceRange": "₹₹ - ₹₹₹₹",
+        "areaServed": [
+          { "@type": "City", "name": "Bhubaneswar" },
+          { "@type": "City", "name": "Cuttack" },
+          { "@type": "City", "name": "Puri" },
+          { "@type": "City", "name": "Rourkela" },
+          { "@type": "City", "name": "Sambalpur" },
+          { "@type": "AdministrativeArea", "name": "Odisha" },
+          { "@type": "Country", "name": "India" }
+        ],
+        "knowsAbout": [
+          "Real Estate Development",
+          "Property Management",
+          "Flats for Sale in Bhubaneswar",
+          "Luxury Villas Odisha",
+          "Commercial Land Investment",
+          "ORERA Verification",
+          "Resale Real Estate Marketplace"
+        ],
+        "sameAs": [
+          "https://instagram.com/odrealtor",
+          "https://facebook.com/odrealtor",
+          "https://youtube.com/@odrealtor"
+        ]
+      }
+    ]
+  };
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host") || "";
+  const isRealtors = getBrandFromHost(host) === "realtors";
+  const { realtorOrigin, realtorsOrigin } = getConfiguredDomains();
+  const activeUrl = isRealtors ? realtorsOrigin : realtorOrigin;
+  const activeLogo = isRealtors ? `${realtorsOrigin}/realtors.png` : `${realtorOrigin}/realtor.png`;
+  const structuredData = buildStructuredData(isRealtors, activeUrl, activeLogo);
+
   return (
     <html
       lang="en"

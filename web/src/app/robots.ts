@@ -1,8 +1,16 @@
 import { MetadataRoute } from 'next';
-import env from '@/config/env';
+import { headers } from 'next/headers';
+import { getBrandFromHost, getConfiguredDomains } from '@/lib/domains';
 
-export default function robots(): MetadataRoute.Robots {
-  const siteUrl = env.siteUrl.replace(/\/+$/, '');
+export const dynamic = 'force-dynamic';
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const hdrs = await headers();
+  const host = hdrs.get('x-forwarded-host') || hdrs.get('host') || '';
+  const hostBrand = getBrandFromHost(host);
+  const { realtorOrigin, realtorsOrigin } = getConfiguredDomains();
+  const siteUrl = hostBrand === 'realtors' ? realtorsOrigin : realtorOrigin;
+
   return {
     rules: [
       {
