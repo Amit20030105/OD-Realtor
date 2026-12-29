@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { getPortalHref } from "@/lib/domains";
 
 /* ── SVG Social Icons ── */
 const InstagramIcon = () => (
@@ -53,6 +54,14 @@ const SOCIAL_LINKS = [
 
 export function HubFooter() {
   const year = new Date().getFullYear();
+  const [currentHost, setCurrentHost] = useState("");
+
+  useEffect(() => {
+    setCurrentHost(window.location.host);
+  }, []);
+
+  const realtorHref = getPortalHref("realtor", currentHost);
+  const realtorsHref = getPortalHref("realtors", currentHost);
 
   return (
     <footer className="relative bg-gradient-to-b from-[#FFFFFF] via-[#F3F9F5] via-55% to-[#082214] text-[#1F2937] pt-16 pb-6 border-t border-[#16A34A]/20 overflow-hidden">
@@ -62,11 +71,11 @@ export function HubFooter() {
           {/* Brand with animated green border and subtitle placed directly beneath */}
           <div className="flex flex-col items-start gap-2.5">
             <div className="flex items-center gap-2.5 animated-green-border rounded-2xl px-3 py-2 bg-transparent">
-              <Link href="/realtor" title="OD Realtor" className="hover:scale-105 transition-transform">
+              <Link href={realtorHref} title="OD Realtor" className="hover:scale-105 transition-transform">
                 <img src="/realtor.png" alt="OD Realtor" width={110} height={40} className="h-10 w-auto object-contain" />
               </Link>
               <div className="w-px h-6 bg-[#16A34A]/30" />
-              <Link href="/realtors" title="OD Realtors" className="hover:scale-105 transition-transform">
+              <Link href={realtorsHref} title="OD Realtors" className="hover:scale-105 transition-transform">
                 <img src="/realtors.png" alt="OD Realtors" width={110} height={40} className="h-10 w-auto object-contain" />
               </Link>
             </div>
@@ -105,7 +114,7 @@ export function HubFooter() {
             </h4>
             <ul className="space-y-2.5">
               {[
-                { label: "Home", href: "/realtor" },
+                { label: "Home", href: realtorHref },
                 { label: "Listed Properties", href: "/properties?brand=realtor" },
                 { label: "Video Walkthroughs", href: "/properties?brand=realtor" },
                 { label: "List Your Property", href: "#list" },
@@ -127,7 +136,7 @@ export function HubFooter() {
             </h4>
             <ul className="space-y-2.5">
               {[
-                { label: "Home", href: "/realtors" },
+                { label: "Home", href: realtorsHref },
                 { label: "Browse Listings", href: "/properties?brand=realtors" },
                 { label: "Post Free Listing", href: "#list" },
                 { label: "Find an Agent", href: "/contact" },

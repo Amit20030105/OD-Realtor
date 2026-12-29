@@ -1,7 +1,9 @@
 import { MetadataRoute } from 'next';
+import env from '@/config/env';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://odrealtor.com';
+  const baseUrl = env.siteUrl.replace(/\/+$/, '');
+  const realtorsUrl = env.realtorsUrl.replace(/\/+$/, '');
   const now = new Date();
 
   return [
@@ -19,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/realtors`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: realtorsUrl,
       lastModified: now,
       changeFrequency: 'daily',
       priority: 0.95,

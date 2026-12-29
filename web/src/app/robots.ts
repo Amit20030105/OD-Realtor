@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
+import env from '@/config/env';
 
 export default function robots(): MetadataRoute.Robots {
+  const siteUrl = env.siteUrl.replace(/\/+$/, '');
   return {
     rules: [
       {
@@ -25,7 +27,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin', '/api/'],
       },
     ],
-    sitemap: 'https://odrealtor.com/sitemap.xml',
-    host: 'https://odrealtor.com',
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

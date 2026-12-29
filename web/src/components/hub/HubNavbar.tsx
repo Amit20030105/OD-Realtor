@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { SellerRequestModal } from "../modals/SellerRequestModal";
 import { InterestFormModal } from "../modals/InterestFormModal";
+import { BrandDomain, getBrandFromHost, getPortalHref } from "@/lib/domains";
 
 // ── 1. Gateway Main Nav Links (Pure Gateway: Home, About, Gallery, Contact) ──
 const MAIN_GATEWAY_LINKS = [
@@ -40,6 +41,8 @@ function HubNavbarContent() {
   const [sellerOpen, setSellerOpen] = useState(false);
   const [interestOpen, setInterestOpen] = useState(false);
   const [sellerBrand, setSellerBrand] = useState<"realtor" | "realtors">("realtors");
+  const [hostBrand, setHostBrand] = useState<BrandDomain | null>(null);
+  const [currentHost, setCurrentHost] = useState<string>("");
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const brandQuery = searchParams?.get("brand");
@@ -50,19 +53,34 @@ function HubNavbarContent() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const host = window.location.host;
+    setCurrentHost(host);
+    setHostBrand(getBrandFromHost(host));
+  }, []);
+
+  const realtorHref = getPortalHref("realtor", currentHost);
+  const realtorsHref = getPortalHref("realtors", currentHost);
+
   const isRealtorPage =
     (pathname.startsWith("/realtor") && !pathname.startsWith("/realtors")) ||
-    brandQuery === "realtor";
+    brandQuery === "realtor" ||
+    (pathname === "/" && !brandQuery && hostBrand === "realtor");
   const isRealtorsPage =
     pathname.startsWith("/realtors") ||
-    brandQuery === "realtors";
-  const isMainGateway = pathname === "/" && !brandQuery;
+    brandQuery === "realtors" ||
+    (pathname === "/" && !brandQuery && hostBrand === "realtors");
+  const isMainGateway = pathname === "/" && !brandQuery && !hostBrand;
 
   // Determine active nav links based on portal
   const activeNavLinks = isRealtorPage
-    ? REALTOR_PORTAL_LINKS
+    ? REALTOR_PORTAL_LINKS.map((l) =>
+        l.label === "HOME" ? { ...l, href: realtorHref } : l
+      )
     : isRealtorsPage
-    ? REALTORS_PORTAL_LINKS
+    ? REALTORS_PORTAL_LINKS.map((l) =>
+        l.label === "HOME" ? { ...l, href: realtorsHref } : l
+      )
     : MAIN_GATEWAY_LINKS;
 
   return (
@@ -79,7 +97,7 @@ function HubNavbarContent() {
             {/* ── Main Gateway Logo (Links to /) ── */}
             {/* ── Logos: Both in one bordered container ── */}
             <div className="flex items-center border-2 border-[#16A34A] rounded-xl">
-              <Link href="/realtor" title="OD Realtor" className="flex items-center px-3 py-1.5">
+              <Link href={realtorHref} title="OD Realtor" className="flex items-center px-3 py-1.5">
                 <img
                   src="/realtor.png"
                   alt="OD Realtor"
@@ -89,7 +107,7 @@ function HubNavbarContent() {
                 />
               </Link>
               <div className="w-0.5 h-9 bg-[#16A34A]/50 shrink-0" />
-              <Link href="/realtors" title="OD Realtors" className="flex items-center px-3 py-1.5">
+              <Link href={realtorsHref} title="OD Realtors" className="flex items-center px-3 py-1.5">
                 <img
                   src="/realtors.png"
                   alt="OD Realtors"
@@ -183,14 +201,14 @@ function HubNavbarContent() {
           <div className="lg:hidden border-t border-green-950/10 bg-white/98 backdrop-blur-xl px-4 pb-6 pt-4 shadow-xl">
             <div className="grid grid-cols-2 gap-2 mb-4">
               <Link
-                href="/realtor"
+                href={realtorHref}
                 onClick={() => setMenuOpen(false)}
                 className="text-center text-[#8B6914] border border-[#C9A84C]/50 font-black text-xs py-2 rounded-xl bg-[#C9A84C]/10 uppercase tracking-wider"
               >
                 OD Realtor
               </Link>
               <Link
-                href="/realtors"
+                href={realtorsHref}
                 onClick={() => setMenuOpen(false)}
                 className="text-center text-[#166534] border border-[#16A34A]/40 font-black text-xs py-2 rounded-xl bg-[#16A34A]/10 uppercase tracking-wider"
               >

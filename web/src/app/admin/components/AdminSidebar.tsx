@@ -107,7 +107,7 @@ export function AdminSidebar({
               <img src="/realtor.png" alt="OD" className="h-5 w-auto object-contain" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-white leading-tight">OD Realitor</div>
+              <div className="text-sm font-semibold text-white leading-tight">OD Realtor</div>
               <div className="text-[10px] uppercase tracking-widest text-[#86EFAC] font-bold">
                 Master Console
               </div>

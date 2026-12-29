@@ -1130,7 +1130,7 @@ export function ContactSection() {
 
           {[
             { emoji: "📞", label: "Phone / WhatsApp", val: "+91 98765 43210" },
-            { emoji: "📧", label: "Email", val: "hello@odrealtor.in" },
+            { emoji: "📧", label: "Email", val: "contact@odrealtor.com" },
             { emoji: "📍", label: "Address", val: "Bhubaneswar, Odisha 751001" },
           ].map((c, i) => (
             <motion.div

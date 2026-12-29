@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "odrealtor",
     "odrealtors",
     "odrealtor.com",
+    "odrealtors.com",
     "od realtors bhubaneswar",
     "od realtor group",
     
@@ -147,7 +148,7 @@ const structuredData = {
       "@id": "https://odrealtor.com/#website",
       "url": "https://odrealtor.com",
       "name": "OD Realtor",
-      "alternateName": ["OD Realtors", "OD Realtor Group", "odrealtor.com"],
+      "alternateName": ["OD Realtors", "OD Realtor Group", "odrealtor.com", "odrealtors.com"],
       "description": "Odisha's premier verified real estate network for luxury homes, flats, villas, plots and commercial properties.",
       "publisher": {
         "@id": "https://odrealtor.com/#organization"
