@@ -27,6 +27,15 @@ function isLocalHostname(host: string): boolean {
 }
 
 /**
+ * Only redirect odrealtor.com/realtors -> https://odrealtors.com once
+ * odrealtors.com DNS is actually pointed to this Hostinger deployment
+ * (set NEXT_PUBLIC_ENABLE_CROSS_DOMAIN_REDIRECT=true in production env).
+ */
+export function isCrossDomainRedirectEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_ENABLE_CROSS_DOMAIN_REDIRECT === "true";
+}
+
+/**
  * Resolves the canonical brand domains from env config (falling back to
  * odrealtor.com / odrealtors.com when env vars point to localhost or are unset).
  */
@@ -76,7 +85,10 @@ export function getBrandFromHost(rawHost: string | null | undefined): BrandDomai
 /**
  * Builds the appropriate portal URL for the active host:
  * - On localhost/hub: internal paths `/realtor` and `/realtors`
- * - On production domains: `/` for the active brand, full origin for the sibling brand
+ * - On active domain: `/` for its own brand
+ * - For sibling brand: full origin only when cross-domain redirect is enabled
+ *   (or when linking from odrealtors.com back to already-live odrealtor.com);
+ *   otherwise keeps `/realtors` working directly on odrealtor.com with 200 OK.
  */
 export function getPortalHref(
   targetBrand: BrandDomain,
@@ -92,5 +104,16 @@ export function getPortalHref(
   }
 
   const { realtorOrigin, realtorsOrigin } = getConfiguredDomains();
-  return targetBrand === "realtor" ? realtorOrigin : realtorsOrigin;
+
+  // odrealtor.com is live, so odrealtors.com -> odrealtor.com is always safe
+  if (targetBrand === "realtor") {
+    return realtorOrigin;
+  }
+
+  // Only link out to odrealtors.com when explicitly enabled after DNS cutover
+  if (isCrossDomainRedirectEnabled()) {
+    return realtorsOrigin;
+  }
+
+  return "/realtors";
 }
