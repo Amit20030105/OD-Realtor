@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { HubNavbar } from "@/components/hub/HubNavbar";
 import { HubFooter } from "@/components/hub/HubFooter";
+import { usePortalUrls } from "@/hooks/usePortalHref";
 
 /* ─── Lenstalk-style subtle watermark ───────────────────────────────────── */
 const WatermarkText = ({ text }: { text: string }) => (
@@ -17,6 +18,7 @@ const WatermarkText = ({ text }: { text: string }) => (
 );
 
 export default function AboutPage() {
+  const { realtorHref, realtorsHref } = usePortalUrls();
   const stats = [
     { label: "Total Transaction Volume", value: "₹1,200+ Cr", sub: "Across Odisha since inception" },
     { label: "Verified Luxury Units", value: "450+ Homes", sub: "RERA-certified developer stock" },
@@ -109,13 +111,13 @@ export default function AboutPage() {
 
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/realtor"
+                href={realtorHref}
                 className="bg-[#0D331A] hover:bg-[#165A36] text-[#DFC06A] font-extrabold px-7 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-md"
               >
                 Explore OD Realtor (Luxury)
               </Link>
               <Link
-                href="/realtors"
+                href={realtorsHref}
                 className="bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold px-7 py-3.5 rounded-full text-xs sm:text-sm transition-all shadow-md"
               >
                 Explore OD Realtors (Marketplace)

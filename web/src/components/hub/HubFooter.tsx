@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { getPortalHref } from "@/lib/domains";
+import { usePortalUrls } from "@/hooks/usePortalHref";
 
 /* ── SVG Social Icons ── */
 const InstagramIcon = () => (
@@ -54,14 +54,7 @@ const SOCIAL_LINKS = [
 
 export function HubFooter() {
   const year = new Date().getFullYear();
-  const [currentHost, setCurrentHost] = useState("");
-
-  useEffect(() => {
-    setCurrentHost(window.location.host);
-  }, []);
-
-  const realtorHref = getPortalHref("realtor", currentHost);
-  const realtorsHref = getPortalHref("realtors", currentHost);
+  const { realtorHref, realtorsHref } = usePortalUrls();
 
   return (
     <footer className="relative bg-gradient-to-b from-[#FFFFFF] via-[#F3F9F5] via-55% to-[#082214] text-[#1F2937] pt-16 pb-6 border-t border-[#16A34A]/20 overflow-hidden">

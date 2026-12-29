@@ -9,6 +9,7 @@ import { BuyerInterestTab } from "../components/tabs/BuyerInterestTab";
 import { EnquiriesTab } from "../components/tabs/EnquiriesTab";
 import { AdsTab } from "../components/tabs/AdsTab";
 import { GalleryTab } from "../components/tabs/GalleryTab";
+import { usePortalUrls } from "@/hooks/usePortalHref";
 
 const REALTOR_TABS = [
   { id: "buyerInterest", label: "VIP Buyer Leads", icon: "💎", desc: "Private buyer requests from 4K video modals & VIP site visit forms" },
@@ -21,6 +22,7 @@ const REALTOR_TABS = [
 
 export default function RealtorAdminPage() {
   const [activeTab, setActiveTab] = useState("buyerInterest");
+  const { realtorHref } = usePortalUrls();
   const currentTab = REALTOR_TABS.find((t) => t.id === activeTab) || REALTOR_TABS[0];
 
   return (
@@ -34,7 +36,7 @@ export default function RealtorAdminPage() {
         <header className="bg-white border-b-2 border-[#C9A84C]/30 px-6 sm:px-10 py-4 shadow-sm sticky top-0 z-50">
           <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <Link href="/realtor" className="flex items-center gap-3 group">
+              <Link href={realtorHref} className="flex items-center gap-3 group">
                 <div className="p-1 inline-flex items-center">
                   <img src="/realtor.png" alt="OD Realtor" className="h-10 w-auto object-contain" />
                 </div>
@@ -69,7 +71,7 @@ export default function RealtorAdminPage() {
                 Master Hub
               </Link>
               <Link
-                href="/realtor"
+                href={realtorHref}
                 target="_blank"
                 className="bg-[#0D331A] hover:bg-[#165A36] text-[#DFC06A] text-xs font-black px-4 py-2 rounded-xl transition-all flex items-center gap-1 shadow-sm"
               >

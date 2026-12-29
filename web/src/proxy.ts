@@ -4,12 +4,20 @@ import { getBrandFromHost, getConfiguredDomains } from "@/lib/domains";
 
 /**
  * Dual-domain host-based routing proxy (Next.js 16):
- * - odrealtor.com / www.odrealtor.com   → serves OD Realtor (`/realtor`) at `/`
- * - odrealtors.com / www.odrealtors.com → serves OD Realtors (`/realtors`) at `/`
+ * - odrealtor.com / www.odrealtor.com   → OD Realtor served cleanly at `/`
+ * - odrealtors.com / www.odrealtors.com → OD Realtors served cleanly at `/`
+ * - Any `/realtor` or `/realtors` path on production domains redirects (308)
+ *   to the clean root domain (`https://odrealtor.com` or `https://odrealtors.com`)
+ *   so URLs never repeat `/realtors/realtors` or `odrealtors.com/realtors`.
  * - localhost / preview hosts           → keeps dual-brand hub at `/`
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+
+  // Guard against any internal rewrite re-entry
+  if (request.headers.get("x-od-rewritten") === "1") {
+    return NextResponse.next();
+  }
 
   // Always keep admin console, API routes, and Next internals untouched
   if (
@@ -33,7 +41,7 @@ export function proxy(request: NextRequest) {
 
   const { realtorOrigin, realtorsOrigin } = getConfiguredDomains();
 
-  // Root `/` rewrites cleanly to the active domain's portal page
+  // Root `/` rewrites internally to the active domain's portal page
   if (pathname === "/") {
     const targetPath = hostBrand === "realtor" ? "/realtor" : "/realtors";
     const rewriteUrl = request.nextUrl.clone();
@@ -41,6 +49,7 @@ export function proxy(request: NextRequest) {
 
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-brand", hostBrand);
+    requestHeaders.set("x-od-rewritten", "1");
 
     const response = NextResponse.rewrite(rewriteUrl, {
       request: { headers: requestHeaders },
@@ -49,21 +58,16 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  // Keep cross-domain brand routes canonicalized to their own domain
-  if (
-    hostBrand === "realtor" &&
-    (pathname === "/realtors" || pathname.startsWith("/realtors/"))
-  ) {
-    const subPath = pathname.slice("/realtors".length) || "/";
-    return NextResponse.redirect(`${realtorsOrigin}${subPath}${search}`, 307);
+  // Collapse `/realtor` or `/realtor/...` to clean canonical URL on odrealtor.com
+  if (pathname === "/realtor" || pathname.startsWith("/realtor/")) {
+    const subPath = pathname.slice("/realtor".length) || "/";
+    return NextResponse.redirect(`${realtorOrigin}${subPath}${search}`, 308);
   }
 
-  if (
-    hostBrand === "realtors" &&
-    (pathname === "/realtor" || pathname.startsWith("/realtor/"))
-  ) {
-    const subPath = pathname.slice("/realtor".length) || "/";
-    return NextResponse.redirect(`${realtorOrigin}${subPath}${search}`, 307);
+  // Collapse `/realtors` or `/realtors/...` to clean canonical URL on odrealtors.com
+  if (pathname === "/realtors" || pathname.startsWith("/realtors/")) {
+    const subPath = pathname.slice("/realtors".length) || "/";
+    return NextResponse.redirect(`${realtorsOrigin}${subPath}${search}`, 308);
   }
 
   const requestHeaders = new Headers(request.headers);

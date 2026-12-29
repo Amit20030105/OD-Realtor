@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { SellerRequestModal } from "../modals/SellerRequestModal";
 import { InterestFormModal } from "../modals/InterestFormModal";
-import { BrandDomain, getBrandFromHost, getPortalHref } from "@/lib/domains";
+import { usePortalUrls } from "@/hooks/usePortalHref";
 
 // ── 1. Gateway Main Nav Links (Pure Gateway: Home, About, Gallery, Contact) ──
 const MAIN_GATEWAY_LINKS = [
@@ -41,8 +41,7 @@ function HubNavbarContent() {
   const [sellerOpen, setSellerOpen] = useState(false);
   const [interestOpen, setInterestOpen] = useState(false);
   const [sellerBrand, setSellerBrand] = useState<"realtor" | "realtors">("realtors");
-  const [hostBrand, setHostBrand] = useState<BrandDomain | null>(null);
-  const [currentHost, setCurrentHost] = useState<string>("");
+  const { hostBrand, realtorHref, realtorsHref } = usePortalUrls();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const brandQuery = searchParams?.get("brand");
@@ -53,34 +52,33 @@ function HubNavbarContent() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const host = window.location.host;
-    setCurrentHost(host);
-    setHostBrand(getBrandFromHost(host));
-  }, []);
-
-  const realtorHref = getPortalHref("realtor", currentHost);
-  const realtorsHref = getPortalHref("realtors", currentHost);
-
   const isRealtorPage =
     (pathname.startsWith("/realtor") && !pathname.startsWith("/realtors")) ||
     brandQuery === "realtor" ||
-    (pathname === "/" && !brandQuery && hostBrand === "realtor");
+    hostBrand === "realtor";
   const isRealtorsPage =
     pathname.startsWith("/realtors") ||
     brandQuery === "realtors" ||
-    (pathname === "/" && !brandQuery && hostBrand === "realtors");
+    hostBrand === "realtors";
   const isMainGateway = pathname === "/" && !brandQuery && !hostBrand;
 
-  // Determine active nav links based on portal
+  // Determine active nav links based on portal (clean root paths on dedicated domains)
   const activeNavLinks = isRealtorPage
-    ? REALTOR_PORTAL_LINKS.map((l) =>
-        l.label === "HOME" ? { ...l, href: realtorHref } : l
-      )
+    ? REALTOR_PORTAL_LINKS.map((l) => {
+        if (l.label === "HOME") return { ...l, href: realtorHref };
+        if (hostBrand === "realtor") {
+          return { ...l, href: l.href.replace("?brand=realtor", "") };
+        }
+        return l;
+      })
     : isRealtorsPage
-    ? REALTORS_PORTAL_LINKS.map((l) =>
-        l.label === "HOME" ? { ...l, href: realtorsHref } : l
-      )
+    ? REALTORS_PORTAL_LINKS.map((l) => {
+        if (l.label === "HOME") return { ...l, href: realtorsHref };
+        if (hostBrand === "realtors") {
+          return { ...l, href: l.href.replace("?brand=realtors", "") };
+        }
+        return l;
+      })
     : MAIN_GATEWAY_LINKS;
 
   return (

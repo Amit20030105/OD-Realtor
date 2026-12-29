@@ -6,6 +6,7 @@ import { HubFooter } from "@/components/hub/HubFooter";
 import { getApiUrl } from "@/lib/api";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { usePortalUrls } from "@/hooks/usePortalHref";
 
 interface GalleryPhoto {
   id: string;
@@ -122,6 +123,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
 ];
 
 function GalleryContent() {
+  const { getHref } = usePortalUrls();
   const searchParams = useSearchParams();
   const brandQuery = searchParams?.get("brand");
   const [brandFilter, setBrandFilter] = useState<string>(brandQuery || "all");
@@ -419,7 +421,7 @@ function GalleryContent() {
                     <div className="text-2xl font-black text-[#DFC06A]">{selectedPhoto.price}</div>
                   )}
                   <Link
-                    href={selectedPhoto.brand === "realtor" ? "/realtor" : "/realtors"}
+                    href={getHref(selectedPhoto.brand === "realtor" ? "realtor" : "realtors")}
                     className="bg-[#DFC06A] hover:bg-white text-[#0A2617] font-black text-xs uppercase tracking-wider px-6 py-3 rounded-full shadow-lg transition-all hover:scale-105"
                   >
                     Explore Portal →
